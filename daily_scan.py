@@ -61,6 +61,9 @@ WATCHLIST_FILE = DATA_DIR / "watchlist.json"
 RESULT_FILE = DATA_DIR / "result.json"
 # 记录“当天是否已经做过全市场筛选”，保证 24 小时内只筛选 5000 只一次
 SCAN_STATE_FILE = DATA_DIR / "scan_state.json"
+# 7 天滚动等级历史：{"code": [{"date": "2026-12-31", "grade": "B", "score": 71.0}, ...]}
+HISTORY_FILE = DATA_DIR / "grade_history.json"
+HISTORY_DAYS = 7
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                     "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"}
@@ -515,6 +518,7 @@ def main() -> None:
 
     t0 = time.time()
     items: List[Dict[str, Any]] = []
+    scored_for_history: List[Dict[str, Any]] = []
     if args.demo:
         from screener import demo_stocks
         print("[演示] 使用演示数据，不做全市场扫描")
@@ -523,10 +527,12 @@ def main() -> None:
                  if it.get("type") == "latest"]
         today_items = dedup_latest([it for it in items if it["code"] not in watch_codes])[:args.top]
         watch_items = dedup_latest([it for it in items if it["code"] in watch_codes])
+        scored_for_history = list(items)
     elif stage == "watch":
         watch_items = stage_watch_only(watch_rows, watch_codes, watch_names, args)
         # 若当天 15:35 的筛选已经跑过，保留其结果，不要被 watch 阶段清空
         today_items = (load_today_scan() or {}).get("today", [])
+        scored_for_history = list(watch_items) + list(today_items)
     elif already_scanned_today() and not args.force_scan:
         # 当天已经做过全市场筛选：不再重复筛 5000 只，只更新观察池，
         # 并保留当天已筛出的 TOP 候选（不会因为再次运行而把候选清空）
@@ -535,9 +541,12 @@ def main() -> None:
               f"今天不再重复筛选，仅更新观察池")
         watch_items = stage_watch_only(watch_rows, watch_codes, watch_names, args)
         today_items = (load_today_scan() or {}).get("today", [])
+        scored_for_history = list(watch_items) + list(today_items)
         stage = "watch"
     else:
         today_items, watch_items, items = stage_full_scan(watch_rows, watch_codes, watch_names, args)
+        # 全量精评结果一起入史：用户即使临时加入非 TOP3 的股票，也有当天等级记录
+        scored_for_history = list(items)
         # 记录本次全市场筛选，保证当天 24 小时内只筛一次
         save_scan_state({
             "scanned_date": _today_key(),
@@ -575,6 +584,7 @@ def main() -> None:
     }
     if note:
         result["note"] = note
+    result["grade_history"] = update_grade_history(scored_for_history, as_of)
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     CANDIDATE_FILE.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -592,6 +602,62 @@ def main() -> None:
         write_page_result(result)
 
     print(f"\n耗时 {time.time() - t0:.1f}s")
+
+
+def update_grade_history(items: List[Dict[str, Any]], fallback_date: str = "") -> Dict[str, Any]:
+    """把本次评分结果按数据日期并入 7 天滚动等级历史。
+
+    只保留最近 7 个自然日（按北京时间），超期的自动丢弃。
+    写入 data/grade_history.json，并返回裁剪后的历史（供 result.json 内嵌到网页）。
+    """
+    import datetime as _dt
+    try:
+        hist = json.loads(HISTORY_FILE.read_text(encoding="utf-8")) if HISTORY_FILE.is_file() else {}
+        if not isinstance(hist, dict):
+            hist = {}
+    except Exception:
+        hist = {}
+
+    today = _dt.datetime.now().date()
+    cutoff = (today - _dt.timedelta(days=HISTORY_DAYS - 1)).isoformat()
+    today_str = today.isoformat()
+
+    for it in items or []:
+        code = str(it.get("code", ""))
+        grade = str(it.get("grade", ""))
+        if not code or grade not in ("A", "B", "C", "D"):
+            continue
+        date = str(it.get("date", "")) or fallback_date or today_str
+        if date < cutoff or date > today_str:
+            continue
+        row = hist.setdefault(code, [])
+        if not isinstance(row, list):
+            row = []
+            hist[code] = row
+        entry = {"date": date, "grade": grade, "score": it.get("score", 0)}
+        existing = next((x for x in row if isinstance(x, dict) and x.get("date") == date), None)
+        if existing:
+            existing.update(entry)
+        else:
+            row.append(entry)
+
+    # 按日期裁剪 + 排序，保证每个 code 只留 7 天内记录
+    clean: Dict[str, Any] = {}
+    for code, row in hist.items():
+        if not isinstance(row, list):
+            continue
+        kept = sorted(
+            [x for x in row if isinstance(x, dict) and x.get("date")
+             and cutoff <= str(x["date"]) <= today_str],
+            key=lambda x: str(x["date"]))
+        if kept:
+            clean[code] = kept
+    try:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        HISTORY_FILE.write_text(json.dumps(clean, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+    return clean
 
 
 def _now() -> str:
