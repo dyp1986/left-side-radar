@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f172a">
+<meta name="format-detection" content="telephone=no">
+<title>左侧观察</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#ffffff; --ink:#0f172a; --sub:#64748b;
+    --line:#eef2f7; --blue:#2563eb; --red:#ef4444; --amber:#f59e0b;
+    --green:#16a34a; --shadow:0 6px 20px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .hero{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;
+    padding:calc(28px + env(safe-area-inset-top)) 18px 20px;border-radius:0 0 22px 22px}
+  .hero h1{margin:0;font-size:21px;font-weight:700;letter-spacing:.5px}
+  .hero p{margin:8px 0 0;font-size:12px;color:#cbd5e1;line-height:1.5}
+  .stats{display:flex;gap:10px;margin-top:16px}
+  .stat{flex:1;background:rgba(255,255,255,.08);border-radius:14px;padding:10px 12px}
+  .stat b{display:block;font-size:20px;margin-top:4px}
+  .stat span{font-size:11px;color:#94a3b8}
+  .bar{display:flex;gap:8px;padding:14px 16px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chip{flex:0 0 auto;padding:7px 14px;border-radius:999px;background:#fff;color:#475569;
+    font-size:12.5px;box-shadow:0 2px 8px rgba(15,23,42,.05);border:none}
+  .chip.on{background:var(--blue);color:#fff;font-weight:600}
+  .list{padding:14px 16px 30px}
+  .meta{font-size:11px;color:#94a3b8;margin:0 4px 10px;line-height:1.5}
+  .sec{font-size:12.5px;font-weight:700;color:#0f172a;margin:16px 4px 8px;display:flex;align-items:center;gap:8px}
+  .sec small{font-weight:400;color:#94a3b8;font-size:11px}
+  .card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .nm{font-size:17px;font-weight:700}
+  .cd{font-size:11.5px;color:#64748b;margin-left:6px;font-weight:400}
+  .grade{width:32px;height:32px;line-height:32px;text-align:center;border-radius:10px;
+    font-weight:700;font-size:15px;color:#fff;flex:0 0 auto}
+  .g-A{background:var(--red)} .g-B{background:var(--amber)} .g-C{background:var(--blue)} .g-D{background:#94a3b8}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tag{font-size:11px;padding:3px 9px;border-radius:999px;background:#f1f5f9;color:#475569}
+  .tag.blue{background:#e0edff;color:#1d4ed8}
+  .tag.red{background:#fee2e2;color:#b91c1c}
+  .scoreRow{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .progress{flex:1;height:6px;border-radius:999px;background:#e2e8f0;overflow:hidden}
+  .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--amber),var(--red))}
+  .pts{font-size:13px;font-weight:700;white-space:nowrap}
+  .btn{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;border:none;white-space:nowrap}
+  .btn.add{background:#e0edff;color:#1d4ed8}
+  .btn.added{background:#fee2e2;color:#b91c1c}
+  .sig{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+  .sig li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:12px;list-style:none}
+  .sig ul{margin:0;padding:0}
+  .sig .nm2{color:#1e293b;flex:1}
+  .sig .dt{color:#64748b;flex:1.3;text-align:right;line-height:1.45}
+  .dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:1px}
+  .ok{background:var(--green)} .no{background:#cbd5e1}
+  .empty{text-align:center;color:#94a3b8;padding:26px 0;font-size:12.5px}
+  .hint{font-size:11.5px;color:var(--sub);background:#eef4ff;border-radius:12px;padding:10px 12px;line-height:1.5;margin:0 0 10px}
+  .toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);
+    background:rgba(15,23,42,.9);color:#fff;padding:9px 16px;border-radius:999px;
+    font-size:12.5px;opacity:0;transition:.2s;pointer-events:none}
+  .toast.show{opacity:1}
+  .install{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:#fff;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
+  .install p{margin:0;flex:1;font-size:11.5px;color:var(--sub);line-height:1.4}
+  .install button{background:#0f172a;color:#fff;border:none;padding:9px 14px;border-radius:999px;font-size:12.5px;font-weight:600}
+  .sync-json{position:fixed;right:12px;bottom:calc(56px + env(safe-area-inset-bottom));
+    background:#fff;border:1px solid var(--line);color:var(--sub);padding:7px 12px;
+    border-radius:999px;font-size:11.5px;font-weight:600;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+  .refreshbar{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);
+    background:rgba(15,23,42,.88);color:#fff;font-size:12px;padding:6px 14px;border-radius:999px;
+    opacity:0;transition:.25s;pointer-events:none;z-index:20}
+  .refreshbar.show{opacity:1}
+</style>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<script type="application/json" id="embedded-data">{"generated_at": "2027-01-01 16:10:15", "as_of": "2026-12-31", "count": 4, "stage": "scan", "scan_date": "2027-01-01", "today_empty": false, "today": [{"code": "000969.SZ", "name": "安泰科技", "sector": "全市场", "date": "2026-12-31", "close": 15.91, "change_pct": 2.18, "score": 82.0, "grade": "A", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 19.0, "max_score": 20, "detail": "5日均量/20日均量=0.95（温和缩量）；5日均量/20日峰量=0.57；近5日平均振幅=4.02%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": false, "score": 4.0, "max_score": 15, "detail": "MA5/10/20离散度=2.00%"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 15.0, "max_score": 15, "detail": "偏离MA5=+2.63%；股价贴近MA5运行；MA5≥MA20，重心上移（25日线5日斜率+0.62%/日）"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 12.0, "max_score": 15, "detail": "距60日高点=1.18%；平台天数=18天；连涨=1天"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": true, "score": 10.0, "max_score": 10, "detail": "MA5=15.50 MA10=15.49 MA20=15.20"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 10, "max_score": 10, "detail": "近6日净流入天数=5"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 12.0, "max_score": 15, "detail": "板块强度=83；人气值=6864"}], "indicators": {"ma5": 15.5, "ma10": 15.49, "ma20": 15.2, "ma25": 15.01, "vol_ratio_5_20": 0.95, "amplitude_5": 4.02, "distance_to_high60": 1.18, "ma25_slope_5": 0.621, "platform_days": 18, "up_days_streak": 1}, "capital_net_inflow_days": 5, "sector_strength": 83, "popularity": 6864, "type": "latest"}, {"code": "300628.SZ", "name": "亿联网络", "sector": "全市场", "date": "2026-12-31", "close": 49.5, "change_pct": 2.4, "score": 73.0, "grade": "B", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 19.0, "max_score": 20, "detail": "5日均量/20日均量=0.91（温和缩量）；5日均量/20日峰量=0.44；近5日平均振幅=3.85%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": false, "score": 0.0, "max_score": 15, "detail": "MA5/10/20离散度=6.34%"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 11.0, "max_score": 15, "detail": "偏离MA5=+4.45%；MA5≥MA20，重心上移（25日线5日斜率+0.70%/日）"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 15, "max_score": 15, "detail": "距60日高点=2.56%；平台天数=7天；连涨=2天；接近/突破20日高点"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": true, "score": 10.0, "max_score": 10, "detail": "MA5=47.39 MA10=46.32 MA20=44.57"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 6, "max_score": 10, "detail": "近6日净流入天数=3"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 12.0, "max_score": 15, "detail": "板块强度=92；人气值=7025"}], "indicators": {"ma5": 47.39, "ma10": 46.32, "ma20": 44.57, "ma25": 44.13, "vol_ratio_5_20": 0.91, "amplitude_5": 3.85, "distance_to_high60": 2.56, "ma25_slope_5": 0.695, "platform_days": 7, "up_days_streak": 2}, "capital_net_inflow_days": 3, "sector_strength": 92, "popularity": 7025, "type": "latest"}, {"code": "002624.SZ", "name": "完美世界", "sector": "全市场", "date": "2026-12-31", "close": 9.21, "change_pct": 2.56, "score": 71.0, "grade": "B", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 20, "max_score": 20, "detail": "5日均量/20日均量=0.76（缩量）；5日均量/20日峰量=0.37；近5日平均振幅=2.62%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": true, "score": 15.0, "max_score": 15, "detail": "MA5/10/20离散度=1.13%；均线粘合；25日线走平（5日斜率+0.09%/日）"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 8.0, "max_score": 15, "detail": "偏离MA5=+1.43%；股价贴近MA5运行"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 8.0, "max_score": 15, "detail": "距60日高点=20.60%；平台天数=19天；连涨=1天"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": false, "score": 4.0, "max_score": 10, "detail": "MA5=9.08 MA10=9.18 MA20=9.17"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 6, "max_score": 10, "detail": "近6日净流入天数=3"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 10.0, "max_score": 15, "detail": "板块强度=73；人气值=2275"}], "indicators": {"ma5": 9.08, "ma10": 9.18, "ma20": 9.17, "ma25": 9.16, "vol_ratio_5_20": 0.76, "amplitude_5": 2.62, "distance_to_high60": 20.6, "ma25_slope_5": 0.086, "platform_days": 19, "up_days_streak": 1}, "capital_net_inflow_days": 3, "sector_strength": 73, "popularity": 2275, "type": "latest"}], "watch": [{"code": "002555.SZ", "name": "三七互娱", "sector": "全市场", "date": "2026-12-31", "close": 14.98, "change_pct": 2.46, "score": 71.0, "grade": "B", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 20, "max_score": 20, "detail": "5日均量/20日均量=0.60（缩量）；5日均量/20日峰量=0.29；近5日平均振幅=2.34%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": true, "score": 8.0, "max_score": 15, "detail": "MA5/10/20离散度=1.40%；均线粘合"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 15.0, "max_score": 15, "detail": "偏离MA5=+1.92%；股价贴近MA5运行；MA5≥MA20，重心上移（25日线5日斜率+0.24%/日）"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 8.0, "max_score": 15, "detail": "距60日高点=14.60%；平台天数=19天；连涨=1天"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": false, "score": 4.0, "max_score": 10, "detail": "MA5=14.70 MA10=14.73 MA20=14.52"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 4, "max_score": 10, "detail": "近6日净流入天数=2"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 12.0, "max_score": 15, "detail": "板块强度=80；人气值=4935"}], "indicators": {"ma5": 14.7, "ma10": 14.73, "ma20": 14.52, "ma25": 14.45, "vol_ratio_5_20": 0.6, "amplitude_5": 2.34, "distance_to_high60": 14.6, "ma25_slope_5": 0.241, "platform_days": 19, "up_days_streak": 1}, "capital_net_inflow_days": 2, "sector_strength": 80, "popularity": 4935, "type": "latest"}]}</script>
+
+<header class="hero">
+  <h1>左侧观察 · 拉升前信号雷达</h1>
+  <p id="sub">今日候选由全市场快筛 + 完整左侧评分选出 TOP3，加入观察后只跟踪观察池</p>
+  <div class="stats">
+    <div class="stat"><span>今日候选</span><b id="sToday">-</b></div>
+    <div class="stat"><span>我的观察</span><b id="sWatch">-</b></div>
+    <div class="stat"><span>数据日期</span><b id="sAsOf" style="font-size:14px">-</b></div>
+  </div>
+</header>
+
+<div class="bar" id="chips"></div>
+<div class="list" id="list"></div>
+
+<div class="install" id="installBar">
+  <p>点“添加到桌面”，下次一解锁就能看；iPhone 请用 Safari 的分享→添加到主屏幕。</p>
+  <button onclick="install()">添加到桌面</button>
+</div>
+<button class="sync-json" onclick="exportWatchlist()" title="将本机观察名单保存为 watchlist.json">导出观察名单 JSON</button>
+<div class="toast" id="toast"></div>
+<div class="refreshbar" id="refreshBar">正在同步观察池最新数据…</div>
+
+<script>
+const KEY = 'left_side_watchlist_web';
+let DATA = { today: [], watch: [], as_of: '', generated_at: '' };
+let watch = [];
+let filter = 'today';
+
+function loadWatch(){ try{ return JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(e){ return []; } }
+function saveWatch(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} }
+
+/* 内嵌数据优先，不联网，秒开 */
+function loadData(){
+  try {
+    const el = document.getElementById('embedded-data');
+    const parsed = JSON.parse(el.textContent);
+    if (parsed && (Array.isArray(parsed.today) || Array.isArray(parsed.watch) || Array.isArray(parsed.items))) {
+      DATA = parsed;
+    }
+  } catch (e) {}
+  // 兼容旧结构 { items: [...] }
+  if (!Array.isArray(DATA.today) && Array.isArray(DATA.items)) {
+    DATA = { today: DATA.items, watch: [], as_of: '', generated_at: '' };
+  }
+  if (!Array.isArray(DATA.today)) DATA.today = [];
+  if (!Array.isArray(DATA.watch)) DATA.watch = [];
+}
+
+function renderStats(){
+  const today = DATA.today || [];
+  document.getElementById('sToday').textContent = today.length;
+  document.getElementById('sWatch').textContent = watch.length;
+  document.getElementById('sAsOf').textContent = DATA.as_of || '-';
+}
+
+/* 今日没有候选时，顶部副标题说明“只刷新了观察池” */
+function renderSub(){
+  const sub = document.getElementById('sub');
+  if (DATA.stage === 'watch') {
+    // 15:35 前只更新观察池；若当天已筛选过，则说明今天不再重复筛选
+    sub.textContent = (DATA.note && DATA.note.indexOf('已完成全市场筛选') >= 0)
+      ? '今天已完成全市场筛选，本次只更新了你的观察池 · 数据日期 ' + (DATA.as_of || '-')
+      : '15:35 前仅更新你的观察池 · 数据日期 ' + (DATA.as_of || '-') +
+        ' · 每天 15:35 只做一次全市场 5000 只筛选';
+  } else if (DATA.today_empty) {
+    sub.textContent = '今日没有新的可观察候选 · 数据日期 ' + (DATA.as_of || '-') +
+      ' · 已继续更新你的观察池';
+  } else if (DATA.generated_at) {
+    sub.textContent = '生成时间 ' + DATA.generated_at + ' · 数据日期 ' + (DATA.as_of || '-') +
+      ' · 今日候选 TOP3，加入观察后只跟踪观察池';
+  }
+}
+
+function renderChips(){
+  const opts = [['today', '今日候选 ' + (DATA.today || []).length],
+                ['watch', '我的观察 ' + watch.length],
+                ['all', '全部']];
+  document.getElementById('chips').innerHTML = opts.map(([k, label]) =>
+    `<button class="chip ${filter === k ? 'on' : ''}" onclick="setFilter('${k}')">${label}</button>`).join('');
+}
+
+function setFilter(k){ filter = k; renderChips(); renderList(); }
+
+function cardHtml(it, watched){
+  const tagText = it.type === 'pre_breakout'
+    ? `拉升前${it.days_before_breakout || '3~4'}天信号` : '左侧信号';
+  const pct = Math.max(4, Math.min(100, Number(it.score) || 0));
+  const sigs = (it.signals || []).map(s => `
+    <li><span class="nm2"><i class="dot ${s.passed ? 'ok' : 'no'}"></i>${s.name}</span>
+        <span class="dt">${s.detail || ''}</span></li>`).join('');
+  const chg = Number(it.change_pct || 0);
+  return `
+  <div class="card">
+    <div class="head">
+      <div><span class="nm">${it.name}</span><span class="cd">${it.code}</span></div>
+      <div class="grade g-${it.grade}">${it.grade}</div>
+    </div>
+    <div class="tags">
+      <span class="tag ${it.type === 'pre_breakout' ? 'red' : 'blue'}">${tagText}</span>
+      <span class="tag">${it.sector || '全市场'}</span>
+      <span class="tag">${it.date || ''}</span>
+      <span class="tag">收盘 ${it.close}</span>
+      <span class="tag">${chg >= 0 ? '+' : ''}${chg}%</span>
+    </div>
+    <div class="scoreRow">
+      <div class="progress"><div class="fill" style="width:${pct}%"></div></div>
+      <span class="pts">${it.score} 分</span>
+      <button class="btn ${watched ? 'added' : 'add'}" onclick="toggle('${it.code}')">
+        ${watched ? '已观察' : '+ 加入观察'}</button>
+    </div>
+    <div class="sig"><ul>${sigs}</ul></div>
+  </div>`;
+}
+
+function renderList(){
+  const el = document.getElementById('list');
+  const today = DATA.today || [];
+  const watchData = DATA.watch || [];
+  const watchedSet = {};
+  watch.forEach(w => watchedSet[w.code] = true);
+
+  if (filter === 'today') {
+    if (!today.length) {
+      // 今日没有可观察的候选（15:35 前阶段，或当天真的没筛出）：仍然提示观察池已更新
+      const hasWatch = watch.length > 0;
+      const subline = DATA.stage === 'watch'
+        ? '15:35 前只更新你的观察池，每天 15:35 只做一次全市场 5000 只筛选'
+        : (hasWatch ? '你的观察池已照常更新，点上面的“我的观察”查看'
+                   : '你可以先到“我的观察”查看或手动加入要跟踪的股票');
+      el.innerHTML = `<div class="empty">今天没有筛出符合条件的候选股票<br>${subline}</div>`;
+      return;
+    }
+    el.innerHTML = today.map(it => cardHtml(it, watchedSet[it.code])).join('');
+    return;
+  }
+  if (filter === 'watch') {
+    // 观察池：用最新数据（DATA.watch 里有就优先用最新的，否则用本地存的快照）
+    const map = {};
+    watchData.forEach(it => map[it.code] = it);
+    const merged = [];
+    watch.forEach(w => {
+      const latest = map[w.code];
+      merged.push(latest ? Object.assign({}, w, latest) : w);
+    });
+    if (!merged.length) {
+      el.innerHTML = '<div class="empty">还没有观察对象<br>回到“今日候选”点 + 加入观察</div>';
+      return;
+    }
+    el.innerHTML = merged.map(it => cardHtml(it, true)).join('');
+    return;
+  }
+  // 全部
+  const all = [];
+  const seen = {};
+  today.forEach(it => { all.push(it); seen[it.code] = true; });
+  watchData.forEach(it => { if (!seen[it.code]) { all.push(it); seen[it.code] = true; } });
+  watch.forEach(w => { if (!seen[w.code]) { all.push(w); seen[w.code] = true; } });
+  if (!all.length) { el.innerHTML = '<div class="empty">暂无数据</div>'; return; }
+  el.innerHTML = all.map(it => cardHtml(it, watchedSet[it.code])).join('');
+}
+
+function toggle(code){
+  const i = watch.findIndex(w => w.code === code);
+  if (i >= 0) {
+    watch.splice(i, 1);
+  } else {
+    const pool = [].concat(DATA.today || [], DATA.watch || []);
+    const it = pool.find(x => x.code === code);
+    if (!it) return;
+    watch.push({
+      code: it.code, name: it.name, sector: it.sector, date: it.date,
+      close: it.close, change_pct: it.change_pct, score: it.score,
+      grade: it.grade, type: it.type, signals: it.signals || [],
+      indicators: it.indicators || {}
+    });
+  }
+  saveWatch(watch);
+  renderChips(); renderStats(); renderList();
+  showToast(i >= 0 ? '已移出观察' : '已加入观察，之后每次打开都会自动更新');
+
+  // 同步到后端 data/watchlist.json（页面由 server.py 提供时生效）
+  syncWatchToServer(watch);
+}
+
+/* 把本机观察名单写回服务端 watchlist.json，保证“打开网页自动刷新”能刷到它们 */
+function syncWatchToServer(list){
+  const base = apiBase();
+  if (location.protocol === 'file:' && !new URLSearchParams(location.search).get('api')) return;
+  try {
+    fetch(apiUrl('/api/watchlist'), {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: list.map(w => ({ code: w.code, name: w.name })) })
+    }).catch(() => {});
+  } catch (e) {}
+}
+
+let toastT;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1400);
+}
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+function install(){
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice && deferredPrompt.userChoice.finally(() => { deferredPrompt = null; });
+  } else {
+    showToast('iPhone：分享 → 添加到主屏幕；安卓：浏览器菜单 → 添加到桌面');
+  }
+}
+
+function exportWatchlist(){
+  const rows = watch.map(w => ({ code: w.code, name: w.name }));
+  if (!rows.length) { showToast('没有观察对象可导出'); return; }
+  const blob = new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'watchlist.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('已导出 watchlist.json，请把它放到电脑端 data/ 目录替换');
+}
+
+/* 自动刷新观察池：每次打开网页，只要本机有观察名单，就向后端要一次最新数据。
+   后端（server.py）只刷新“已加入观察”的股票，不做全市场 5000 只筛选。 */
+function apiBase(){
+  // 同源（由 server.py / 云端服务提供页面）直接用相对路径；本地文件打开时指向本机服务
+  const q = new URLSearchParams(location.search).get('api');
+  if (q) return q.replace(/\/$/, '');
+  if (location.protocol === 'http:' || location.protocol === 'https:') return '';
+  return 'http://127.0.0.1:8000';
+}
+
+/* 线上分享链接带 sharecode 访问凭证，接口请求需透传该参数 */
+function apiUrl(path){
+  const code = new URLSearchParams(location.search).get('sharecode');
+  return apiBase() + path + (code ? '?sharecode=' + encodeURIComponent(code) : '');
+}
+
+function setRefreshing(text){
+  const el = document.getElementById('refreshBar');
+  if (!el) return;
+  if (text) { el.textContent = text; el.classList.add('show'); }
+  else el.classList.remove('show');
+}
+
+async function autoRefreshWatch(){
+  const mine = loadWatch();
+  if (!mine.length) return;
+  const base = apiBase();
+  setRefreshing('正在同步观察池最新数据…');
+  try {
+    const res = await fetch(apiUrl('/api/refresh'), {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ codes: mine.map(w => ({ code: w.code, name: w.name })) })
+    });
+    const out = await res.json();
+    if (!out || !out.ok) throw new Error('refresh failed');
+    // 用最新数据覆盖本机快照，并保留用户顺序
+    const map = {}; (out.items || []).forEach(it => map[it.code] = it);
+    let changed = false;
+    watch = watch.map(w => {
+      const latest = map[w.code];
+      if (latest) { changed = true; return Object.assign({}, w, latest); }
+      return w;
+    });
+    if (changed) saveWatch(watch);
+    // 同步到 DATA.watch，刷新页面展示
+    DATA.watch = (out.items || []).slice();
+    DATA.generated_at = out.refreshed_at || DATA.generated_at;
+    if (out.items && out.items.length) DATA.as_of = out.items[0].date || DATA.as_of;
+    renderSub(); renderStats(); renderChips(); renderList();
+    setRefreshing(out.note || '观察池已更新到最新');
+    setTimeout(() => setRefreshing(''), 1600);
+  } catch (e) {
+    setRefreshing('');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadData();
+  watch = loadWatch();
+  // 若观察池里有票在今天的 DATA.watch 里，用最新数据覆盖本地快照
+  const latestMap = {};
+  (DATA.watch || []).forEach(it => latestMap[it.code] = it);
+  let changed = false;
+  watch = watch.map(w => {
+    const latest = latestMap[w.code];
+    if (latest) { changed = true; return Object.assign({}, w, latest); }
+    return w;
+  });
+  if (changed) saveWatch(watch);
+
+  renderSub();
+  if (DATA.today_empty && watch.length && filter !== 'watch') {
+    filter = 'watch';   // 今日无候选时默认展示“我的观察”
+  }
+  renderStats();
+  renderChips();
+  renderList();
+
+  // 说明条：本地观察 vs 服务端观察池
+  const listEl = document.getElementById('list');
+  const tip = document.createElement('div');
+  tip.className = 'hint';
+  tip.style.margin = '0 0 10px';
+  tip.textContent = '提示：电脑端必须保持 python3 server.py 运行，页面才会自动刷新；若关闭服务，仍可查看内嵌数据，但不再实时更新。';
+  listEl.parentNode.insertBefore(tip, listEl);
+
+  // 打开页面即自动刷新观察池（只刷已加入观察的股票）
+  autoRefreshWatch();
+});
+</script>
+</body>
+</html>
