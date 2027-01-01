@@ -52,6 +52,20 @@
   .btn{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;border:none;white-space:nowrap}
   .btn.add{background:#e0edff;color:#1d4ed8}
   .btn.added{background:#fee2e2;color:#b91c1c}
+  .btn.remove{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
+  .hist{border-top:1px dashed var(--line);margin-top:11px;padding-top:9px}
+  .hist .lbl{font-size:11px;color:var(--sub);font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+  .chg{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;
+    padding:3px 9px;border-radius:999px}
+  .chg.up{background:#fee2e2;color:#b91c1c}
+  .chg.down{background:#dcfce7;color:#15803d}
+  .chg.flat{background:#f1f5f9;color:#64748b}
+  .tl{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .tl .d{font-size:10.5px;padding:2px 7px 2px 6px;border-radius:7px;background:#f8fafc;
+    color:#64748b;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line)}
+  .tl .d b{font-size:10.5px;padding:0 5px;border-radius:5px;color:#fff;line-height:17px}
+  .tl .d b.g-A{background:var(--red)} .tl .d b.g-B{background:var(--amber)}
+  .tl .d b.g-C{background:var(--blue)} .tl .d b.g-D{background:#94a3b8}
   .sig{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
   .sig li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:12px;list-style:none}
   .sig ul{margin:0;padding:0}
@@ -106,12 +120,74 @@
 
 <script>
 const KEY = 'left_side_watchlist_web';
+const HIST_KEY = 'left_side_grade_history_web';
 let DATA = { today: [], watch: [], as_of: '', generated_at: '' };
 let watch = [];
+let gradeHistory = {};
 let filter = 'today';
 
 function loadWatch(){ try{ return JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(e){ return []; } }
 function saveWatch(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} }
+
+/* ---- 7 天等级历史：服务端历史 + 手机本地快照合并，超过 7 天自动丢弃 ---- */
+function loadHist(){ try{ const d = JSON.parse(localStorage.getItem(HIST_KEY) || '{}'); return d && typeof d === 'object' ? d : {}; }catch(e){ return {}; } }
+function saveHist(v){ try{ localStorage.setItem(HIST_KEY, JSON.stringify(v)); }catch(e){} }
+function pad2(n){ return String(n).padStart(2, '0'); }
+function dateStr(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
+function shortDate(s){ const p = String(s).split('-'); return p.length === 3 ? (Number(p[1]) + '月' + Number(p[2]) + '日') : s; }
+function mergeHist(){
+  const now = new Date();
+  const cutoffDate = new Date(now.getTime() - 6 * 86400000);
+  const cutoff = dateStr(cutoffDate), maxDate = dateStr(now);
+  const out = {};
+  for (const src of Array.from(arguments)) {
+    if (!src || typeof src !== 'object') continue;
+    for (const code of Object.keys(src)) {
+      const rows = src[code];
+      if (!Array.isArray(rows)) continue;
+      const arr = out[code] || (out[code] = []);
+      for (const r of rows) {
+        if (!r || !r.date || !r.grade) continue;
+        if (String(r.date) < cutoff || String(r.date) > maxDate) continue;
+        const old = arr.find(x => x.date === r.date);
+        if (old) Object.assign(old, r);
+        else arr.push({ date: r.date, grade: r.grade, score: r.score });
+      }
+    }
+  }
+  for (const code of Object.keys(out)) out[code].sort((a,b) => a.date < b.date ? -1 : 1);
+  return out;
+}
+function snapshotHistory(){
+  const day = DATA.as_of || '';
+  const snap = {};
+  if (day) {
+    for (const it of [].concat(DATA.today || [], DATA.watch || [], watch || [])) {
+      if (it && it.code && ['A','B','C','D'].includes(it.grade)) {
+        (snap[it.code] || (snap[it.code] = [])).push({ date: day, grade: it.grade, score: it.score });
+      }
+    }
+  }
+  gradeHistory = mergeHist(loadHist(), DATA.grade_history, snap);
+  saveHist(gradeHistory);
+}
+function gradeRank(g){ return { A:4, B:3, C:2, D:1 }[g] || 0; }
+function historyHtml(code){
+  const rows = (gradeHistory[code] || []).slice(-7);
+  if (!rows.length) return '';
+  let badge = '';
+  for (let i = rows.length - 1; i > 0; i--) {
+    if (rows[i].grade !== rows[i-1].grade) {
+      const from = rows[i-1].grade, to = rows[i].grade;
+      const up = gradeRank(to) > gradeRank(from);
+      badge = `<span class="chg ${up ? 'up' : 'down'}">${shortDate(rows[i-1].date)} ${from} → ${shortDate(rows[i].date)} ${to} ${up ? '↑ 升级' : '↓ 降级'}</span>`;
+      break;
+    }
+  }
+  if (!badge && rows.length > 1) badge = '<span class="chg flat">近 7 天等级持平</span>';
+  const tl = rows.map(r => `<span class="d">${shortDate(r.date)} <b class="g-${r.grade}">${r.grade}</b></span>`).join('');
+  return `<div class="hist"><div class="lbl">7 天等级变化 ${badge}</div><div class="tl">${tl}</div></div>`;
+}
 
 /* 内嵌数据优先，不联网，秒开 */
 function loadData(){
@@ -140,6 +216,18 @@ function renderStats(){
 /* 今日没有候选时，顶部副标题说明“只刷新了观察池” */
 function renderSub(){
   const sub = document.getElementById('sub');
+  if (DATA.backup_mode) {
+    const tag = '【备用模式·本机更新】';
+    if (DATA.stage === 'watch') {
+      sub.textContent = tag + ' 15:35 前仅刷新观察池 · 数据日期 ' + (DATA.as_of || '-');
+    } else if (DATA.today_empty) {
+      sub.textContent = tag + ' 今日无新候选 · 数据日期 ' + (DATA.as_of || '-');
+    } else {
+      sub.textContent = tag + ' 生成时间 ' + (DATA.generated_at || '-') +
+        ' · 数据日期 ' + (DATA.as_of || '-') + ' · 今日候选 TOP3';
+    }
+    return;
+  }
   if (DATA.stage === 'watch') {
     // 15:35 前只更新观察池；若当天已筛选过，则说明今天不再重复筛选
     sub.textContent = (DATA.note && DATA.note.indexOf('已完成全市场筛选') >= 0)
@@ -189,9 +277,10 @@ function cardHtml(it, watched){
     <div class="scoreRow">
       <div class="progress"><div class="fill" style="width:${pct}%"></div></div>
       <span class="pts">${it.score} 分</span>
-      <button class="btn ${watched ? 'added' : 'add'}" onclick="toggle('${it.code}')">
-        ${watched ? '已观察' : '+ 加入观察'}</button>
+      <button class="btn ${watched ? 'remove' : 'add'}" onclick="toggle('${it.code}')">
+        ${watched ? '取消观察' : '+ 加入观察'}</button>
     </div>
+    ${watched ? historyHtml(it.code) : ''}
     <div class="sig"><ul>${sigs}</ul></div>
   </div>`;
 }
@@ -260,7 +349,7 @@ function toggle(code){
   }
   saveWatch(watch);
   renderChips(); renderStats(); renderList();
-  showToast(i >= 0 ? '已移出观察' : '已加入观察，之后每次打开都会自动更新');
+  showToast(i >= 0 ? '已取消观察' : '已加入观察，之后每次打开都会自动更新');
 
   // 同步到后端 data/watchlist.json（页面由 server.py 提供时生效）
   syncWatchToServer(watch);
@@ -356,6 +445,7 @@ async function autoRefreshWatch(){
     DATA.watch = (out.items || []).slice();
     DATA.generated_at = out.refreshed_at || DATA.generated_at;
     if (out.items && out.items.length) DATA.as_of = out.items[0].date || DATA.as_of;
+    snapshotHistory();
     renderSub(); renderStats(); renderChips(); renderList();
     setRefreshing(out.note || '观察池已更新到最新');
     setTimeout(() => setRefreshing(''), 1600);
@@ -377,6 +467,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return w;
   });
   if (changed) saveWatch(watch);
+  snapshotHistory();
 
   renderSub();
   if (DATA.today_empty && watch.length && filter !== 'watch') {
@@ -386,12 +477,14 @@ document.addEventListener('DOMContentLoaded', () => {
   renderChips();
   renderList();
 
-  // 说明条：本地观察 vs 服务端观察池
+  // 说明条：按当前链路给出准确提示
   const listEl = document.getElementById('list');
   const tip = document.createElement('div');
   tip.className = 'hint';
   tip.style.margin = '0 0 10px';
-  tip.textContent = '提示：电脑端必须保持 python3 server.py 运行，页面才会自动刷新；若关闭服务，仍可查看内嵌数据，但不再实时更新。';
+  tip.textContent = DATA.backup_mode
+    ? '当前为备用模式：数据由本机每日扫描更新；在“我的观察”点「取消观察」可移出跟踪，等级变化只显示最近 7 天。'
+    : '数据由 GitHub 云端每个交易日 15:35 自动更新；观察名单与 7 天等级记录保存在本手机浏览器，在“我的观察”点「取消观察」即可移出。';
   listEl.parentNode.insertBefore(tip, listEl);
 
   // 打开页面即自动刷新观察池（只刷已加入观察的股票）
