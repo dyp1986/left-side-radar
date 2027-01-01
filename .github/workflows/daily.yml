@@ -27,7 +27,7 @@ jobs:
         run: pip install requests
 
       - name: Daily full-market scan
-        run: python3 daily_scan.py --stage scan --prefilter 90 --top 3 --no-miniprogram
+        run: python3 daily_scan.py --stage scan --prefilter 90 --top 3
 
       - name: Sync web entry & commit result
         run: |
