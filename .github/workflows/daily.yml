@@ -29,8 +29,9 @@ jobs:
       - name: Daily full-market scan
         run: python3 daily_scan.py --stage scan --prefilter 90 --top 3 --no-miniprogram
 
-      - name: Commit result
+      - name: Sync web entry & commit result
         run: |
+          cp -f web/index.html web/result.json web/manifest.webmanifest web/*.png ./
           git config user.name "left-side-bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A
