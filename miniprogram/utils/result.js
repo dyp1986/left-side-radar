@@ -1,9 +1,9 @@
 // 由 daily_scan.py 自动生成
 module.exports = {
-  "generated_at": "2027-01-01 09:09:46",
+  "generated_at": "2027-01-01 09:57:30",
   "as_of": "2026-12-31",
   "count": 4,
-  "stage": "scan",
+  "stage": "watch",
   "scan_date": "2027-01-01",
   "today_empty": false,
   "today": [
@@ -271,7 +271,7 @@ module.exports = {
       "date": "2026-12-31",
       "close": 14.98,
       "change_pct": 2.46,
-      "score": 71.0,
+      "score": 67.0,
       "grade": "B",
       "passed_count": 6,
       "signals": [
@@ -327,9 +327,9 @@ module.exports = {
           "key": "theme_strength",
           "name": "板块题材处于风口",
           "passed": true,
-          "score": 12.0,
+          "score": 8.0,
           "max_score": 15,
-          "detail": "板块强度=80；人气值=4935"
+          "detail": "板块强度=60；人气值=4935"
         }
       ],
       "indicators": {
@@ -345,9 +345,40 @@ module.exports = {
         "up_days_streak": 1
       },
       "capital_net_inflow_days": 2,
-      "sector_strength": 80,
+      "sector_strength": 60,
       "popularity": 4935,
       "type": "latest"
     }
-  ]
+  ],
+  "note": "今天已完成全市场筛选，本次只更新观察池",
+  "grade_history": {
+    "002555.SZ": [
+      {
+        "date": "2026-12-31",
+        "grade": "B",
+        "score": 67.0
+      }
+    ],
+    "000969.SZ": [
+      {
+        "date": "2026-12-31",
+        "grade": "A",
+        "score": 82.0
+      }
+    ],
+    "300628.SZ": [
+      {
+        "date": "2026-12-31",
+        "grade": "B",
+        "score": 73.0
+      }
+    ],
+    "002624.SZ": [
+      {
+        "date": "2026-12-31",
+        "grade": "B",
+        "score": 71.0
+      }
+    ]
+  }
 };
