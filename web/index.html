@@ -80,6 +80,13 @@
   .tag.amber{background:#fef3c7;color:#b45309;font-weight:600}
   .tag.days{background:#eef4ff;color:#1d4ed8;font-weight:600}
   .tag.warn{background:#fee2e2;color:#b91c1c;font-weight:600}
+  .tag.pending{background:#fef3c7;color:#b45309;font-weight:700}
+  .tag.confirmed{background:#dcfce7;color:#15803d;font-weight:700}
+  .tag.failed{background:#fee2e2;color:#b91c1c;font-weight:700}
+  .verifyline{margin-top:10px;padding:8px 11px;border-radius:9px;font-size:11px;line-height:1.55;
+    background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+  .verifyline.ok{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+  .verifysum{font-size:11.5px;color:#64748b;margin:0 0 10px 4px;line-height:1.5}
   .scoreRow{display:flex;align-items:center;gap:10px;margin-top:12px}
   .progress{flex:1;height:6px;border-radius:999px;background:#e2e8f0;overflow:hidden}
   .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--amber),var(--red))}
@@ -141,7 +148,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
-<script type="application/json" id="embedded-data">{"generated_at": "2027-01-01 18:03:16", "as_of": "2026-12-31", "count": 4, "stage": "watch", "scan_date": "2027-01-01", "today_empty": false, "today": [{"code": "000969.SZ", "name": "安泰科技", "sector": "全市场", "date": "2026-12-31", "close": 15.91, "change_pct": 2.18, "score": 82.0, "grade": "A", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 19.0, "max_score": 20, "detail": "5日均量/20日均量=0.95（温和缩量）；5日均量/20日峰量=0.57；近5日平均振幅=4.02%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": false, "score": 4.0, "max_score": 15, "detail": "MA5/10/20离散度=2.00%"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 15.0, "max_score": 15, "detail": "偏离MA5=+2.63%；股价贴近MA5运行；MA5≥MA20，重心上移（25日线5日斜率+0.62%/日）"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 12.0, "max_score": 15, "detail": "距60日高点=1.18%；平台天数=18天；连涨=1天"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": true, "score": 10.0, "max_score": 10, "detail": "MA5=15.50 MA10=15.49 MA20=15.20"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 10, "max_score": 10, "detail": "近6日净流入天数=5"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 12.0, "max_score": 15, "detail": "板块强度=83；人气值=6864"}], "indicators": {"ma5": 15.5, "ma10": 15.49, "ma20": 15.2, "ma25": 15.01, "vol_ratio_5_20": 0.95, "amplitude_5": 4.02, "distance_to_high60": 1.18, "ma25_slope_5": 0.621, "platform_days": 18, "up_days_streak": 1}, "capital_net_inflow_days": 5, "sector_strength": 83, "popularity": 6864, "type": "latest"}, {"code": "300628.SZ", "name": "亿联网络", "sector": "全市场", "date": "2026-12-31", "close": 49.5, "change_pct": 2.4, "score": 73.0, "grade": "B", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 19.0, "max_score": 20, "detail": "5日均量/20日均量=0.91（温和缩量）；5日均量/20日峰量=0.44；近5日平均振幅=3.85%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": false, "score": 0.0, "max_score": 15, "detail": "MA5/10/20离散度=6.34%"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 11.0, "max_score": 15, "detail": "偏离MA5=+4.45%；MA5≥MA20，重心上移（25日线5日斜率+0.70%/日）"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 15, "max_score": 15, "detail": "距60日高点=2.56%；平台天数=7天；连涨=2天；接近/突破20日高点"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": true, "score": 10.0, "max_score": 10, "detail": "MA5=47.39 MA10=46.32 MA20=44.57"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 6, "max_score": 10, "detail": "近6日净流入天数=3"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 12.0, "max_score": 15, "detail": "板块强度=92；人气值=7025"}], "indicators": {"ma5": 47.39, "ma10": 46.32, "ma20": 44.57, "ma25": 44.13, "vol_ratio_5_20": 0.91, "amplitude_5": 3.85, "distance_to_high60": 2.56, "ma25_slope_5": 0.695, "platform_days": 7, "up_days_streak": 2}, "capital_net_inflow_days": 3, "sector_strength": 92, "popularity": 7025, "type": "latest"}, {"code": "002624.SZ", "name": "完美世界", "sector": "全市场", "date": "2026-12-31", "close": 9.21, "change_pct": 2.56, "score": 71.0, "grade": "B", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 20, "max_score": 20, "detail": "5日均量/20日均量=0.76（缩量）；5日均量/20日峰量=0.37；近5日平均振幅=2.62%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": true, "score": 15.0, "max_score": 15, "detail": "MA5/10/20离散度=1.13%；均线粘合；25日线走平（5日斜率+0.09%/日）"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 8.0, "max_score": 15, "detail": "偏离MA5=+1.43%；股价贴近MA5运行"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 8.0, "max_score": 15, "detail": "距60日高点=20.60%；平台天数=19天；连涨=1天"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": false, "score": 4.0, "max_score": 10, "detail": "MA5=9.08 MA10=9.18 MA20=9.17"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 6, "max_score": 10, "detail": "近6日净流入天数=3"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 10.0, "max_score": 15, "detail": "板块强度=73；人气值=2275"}], "indicators": {"ma5": 9.08, "ma10": 9.18, "ma20": 9.17, "ma25": 9.16, "vol_ratio_5_20": 0.76, "amplitude_5": 2.62, "distance_to_high60": 20.6, "ma25_slope_5": 0.086, "platform_days": 19, "up_days_streak": 1}, "capital_net_inflow_days": 3, "sector_strength": 73, "popularity": 2275, "type": "latest"}], "watch": [{"code": "002555.SZ", "name": "三七互娱", "sector": "全市场", "date": "2026-12-31", "close": 14.98, "change_pct": 2.46, "score": 67.0, "grade": "B", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 20, "max_score": 20, "detail": "5日均量/20日均量=0.60（缩量）；5日均量/20日峰量=0.29；近5日平均振幅=2.34%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": true, "score": 8.0, "max_score": 15, "detail": "MA5/10/20离散度=1.40%；均线粘合"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 15.0, "max_score": 15, "detail": "偏离MA5=+1.92%；股价贴近MA5运行；MA5≥MA20，重心上移（25日线5日斜率+0.24%/日）"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 8.0, "max_score": 15, "detail": "距60日高点=14.60%；平台天数=19天；连涨=1天"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": false, "score": 4.0, "max_score": 10, "detail": "MA5=14.70 MA10=14.73 MA20=14.52"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 4, "max_score": 10, "detail": "近6日净流入天数=2"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 8.0, "max_score": 15, "detail": "板块强度=60；人气值=4935"}], "indicators": {"ma5": 14.7, "ma10": 14.73, "ma20": 14.52, "ma25": 14.45, "vol_ratio_5_20": 0.6, "amplitude_5": 2.34, "distance_to_high60": 14.6, "ma25_slope_5": 0.241, "platform_days": 19, "up_days_streak": 1}, "capital_net_inflow_days": 2, "sector_strength": 60, "popularity": 4935, "type": "latest"}], "note": "今天已完成全市场筛选，本次只更新观察池", "grade_history": {"002555.SZ": [{"date": "2026-12-31", "grade": "B", "score": 67.0}], "000969.SZ": [{"date": "2026-12-31", "grade": "A", "score": 82.0}], "300628.SZ": [{"date": "2026-12-31", "grade": "B", "score": 73.0}], "002624.SZ": [{"date": "2026-12-31", "grade": "B", "score": 71.0}]}}</script>
+<script type="application/json" id="embedded-data">{"generated_at": "2027-01-02 20:27:14", "as_of": "2026-12-31", "count": 4, "stage": "scan", "scan_date": "2027-01-02", "today_empty": false, "today": [{"code": "000969.SZ", "name": "安泰科技", "sector": "全市场", "date": "2026-12-31", "close": 15.91, "change_pct": 2.18, "score": 82.0, "grade": "A", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 19.0, "max_score": 20, "detail": "5日均量/20日均量=0.95（温和缩量）；5日均量/20日峰量=0.57；近5日平均振幅=4.02%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": false, "score": 4.0, "max_score": 15, "detail": "MA5/10/20离散度=2.00%"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 15.0, "max_score": 15, "detail": "偏离MA5=+2.63%；股价贴近MA5运行；MA5≥MA20，重心上移（25日线5日斜率+0.62%/日）"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 12.0, "max_score": 15, "detail": "距60日高点=1.18%；平台天数=18天；连涨=1天"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": true, "score": 10.0, "max_score": 10, "detail": "MA5=15.50 MA10=15.49 MA20=15.20"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 10, "max_score": 10, "detail": "近6日净流入天数=5"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 12.0, "max_score": 15, "detail": "板块强度=83；人气值=6864"}], "indicators": {"ma5": 15.5, "ma10": 15.49, "ma20": 15.2, "ma25": 15.01, "vol_ratio_5_20": 0.95, "amplitude_5": 4.02, "distance_to_high60": 1.18, "ma25_slope_5": 0.621, "platform_days": 18, "up_days_streak": 1, "upper_shadow_pct": 0.06, "close_from_high_pct": 0.06, "close_pos_in_bar": 98.6, "high60": 16.1}, "capital_net_inflow_days": 5, "sector_strength": 83, "popularity": 6864, "type": "latest"}, {"code": "300628.SZ", "name": "亿联网络", "sector": "全市场", "date": "2026-12-31", "close": 49.5, "change_pct": 2.4, "score": 73.0, "grade": "B", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 19.0, "max_score": 20, "detail": "5日均量/20日均量=0.91（温和缩量）；5日均量/20日峰量=0.44；近5日平均振幅=3.85%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": false, "score": 0.0, "max_score": 15, "detail": "MA5/10/20离散度=6.34%"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 11.0, "max_score": 15, "detail": "偏离MA5=+4.45%；MA5≥MA20，重心上移（25日线5日斜率+0.70%/日）"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 15, "max_score": 15, "detail": "距60日高点=2.56%；平台天数=7天；连涨=2天；接近/突破20日高点"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": true, "score": 10.0, "max_score": 10, "detail": "MA5=47.39 MA10=46.32 MA20=44.57"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 6, "max_score": 10, "detail": "近6日净流入天数=3"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 12.0, "max_score": 15, "detail": "板块强度=92；人气值=7025"}], "indicators": {"ma5": 47.39, "ma10": 46.32, "ma20": 44.57, "ma25": 44.13, "vol_ratio_5_20": 0.91, "amplitude_5": 3.85, "distance_to_high60": 2.56, "ma25_slope_5": 0.695, "platform_days": 7, "up_days_streak": 2, "upper_shadow_pct": 2.63, "close_from_high_pct": 2.56, "close_pos_in_bar": 56.7, "high60": 50.8}, "capital_net_inflow_days": 3, "sector_strength": 92, "popularity": 7025, "type": "latest"}, {"code": "002624.SZ", "name": "完美世界", "sector": "全市场", "date": "2026-12-31", "close": 9.21, "change_pct": 2.56, "score": 71.0, "grade": "B", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 20, "max_score": 20, "detail": "5日均量/20日均量=0.76（缩量）；5日均量/20日峰量=0.37；近5日平均振幅=2.62%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": true, "score": 15.0, "max_score": 15, "detail": "MA5/10/20离散度=1.13%；均线粘合；25日线走平（5日斜率+0.09%/日）"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 8.0, "max_score": 15, "detail": "偏离MA5=+1.43%；股价贴近MA5运行"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 8.0, "max_score": 15, "detail": "距60日高点=20.60%；平台天数=19天；连涨=1天"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": false, "score": 4.0, "max_score": 10, "detail": "MA5=9.08 MA10=9.18 MA20=9.17"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 6, "max_score": 10, "detail": "近6日净流入天数=3"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 10.0, "max_score": 15, "detail": "板块强度=73；人气值=2275"}], "indicators": {"ma5": 9.08, "ma10": 9.18, "ma20": 9.17, "ma25": 9.16, "vol_ratio_5_20": 0.76, "amplitude_5": 2.62, "distance_to_high60": 20.6, "ma25_slope_5": 0.086, "platform_days": 19, "up_days_streak": 1, "upper_shadow_pct": 0.11, "close_from_high_pct": 0.11, "close_pos_in_bar": 96.2, "high60": 11.6}, "capital_net_inflow_days": 3, "sector_strength": 73, "popularity": 2275, "type": "latest"}], "watch": [{"code": "002555.SZ", "name": "三七互娱", "sector": "全市场", "date": "2026-12-31", "close": 14.98, "change_pct": 2.46, "score": 71.0, "grade": "B", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 20, "max_score": 20, "detail": "5日均量/20日均量=0.60（缩量）；5日均量/20日峰量=0.29；近5日平均振幅=2.34%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": true, "score": 8.0, "max_score": 15, "detail": "MA5/10/20离散度=1.40%；均线粘合"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 15.0, "max_score": 15, "detail": "偏离MA5=+1.92%；股价贴近MA5运行；MA5≥MA20，重心上移（25日线5日斜率+0.24%/日）"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 8.0, "max_score": 15, "detail": "距60日高点=14.60%；平台天数=19天；连涨=1天"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": false, "score": 4.0, "max_score": 10, "detail": "MA5=14.70 MA10=14.73 MA20=14.52"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 4, "max_score": 10, "detail": "近6日净流入天数=2"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 12.0, "max_score": 15, "detail": "板块强度=80；人气值=4935"}], "indicators": {"ma5": 14.7, "ma10": 14.73, "ma20": 14.52, "ma25": 14.45, "vol_ratio_5_20": 0.6, "amplitude_5": 2.34, "distance_to_high60": 14.6, "ma25_slope_5": 0.241, "platform_days": 19, "up_days_streak": 1, "upper_shadow_pct": 0.07, "close_from_high_pct": 0.07, "close_pos_in_bar": 97.6, "high60": 17.54}, "capital_net_inflow_days": 2, "sector_strength": 80, "popularity": 4935, "type": "latest"}], "grade_history": {"002555.SZ": [{"date": "2026-12-31", "grade": "B", "score": 71.0}], "000969.SZ": [{"date": "2026-12-31", "grade": "A", "score": 82.0}], "300628.SZ": [{"date": "2026-12-31", "grade": "B", "score": 73.0}], "002624.SZ": [{"date": "2026-12-31", "grade": "B", "score": 71.0}], "301252.SZ": [{"date": "2026-12-31", "grade": "B", "score": 69.0}], "600219.SH": [{"date": "2026-12-31", "grade": "B", "score": 68.0}], "002497.SZ": [{"date": "2026-12-31", "grade": "B", "score": 67.0}], "002896.SZ": [{"date": "2026-12-31", "grade": "B", "score": 67.0}], "002353.SZ": [{"date": "2026-12-31", "grade": "B", "score": 65.0}], "002432.SZ": [{"date": "2026-12-31", "grade": "B", "score": 65.0}], "600489.SH": [{"date": "2026-12-31", "grade": "B", "score": 65.0}], "688049.SH": [{"date": "2026-12-31", "grade": "B", "score": 64.0}], "001232.SZ": [{"date": "2026-12-31", "grade": "B", "score": 63.0}], "688333.SH": [{"date": "2026-12-31", "grade": "B", "score": 63.0}], "300085.SZ": [{"date": "2026-12-31", "grade": "B", "score": 61.0}], "300320.SZ": [{"date": "2026-12-31", "grade": "B", "score": 61.0}], "002192.SZ": [{"date": "2026-12-31", "grade": "B", "score": 60.0}], "688559.SH": [{"date": "2026-12-31", "grade": "C", "score": 59.0}], "002931.SZ": [{"date": "2026-12-31", "grade": "C", "score": 57.0}], "600120.SH": [{"date": "2026-12-31", "grade": "C", "score": 57.0}], "600497.SH": [{"date": "2026-12-31", "grade": "C", "score": 57.0}], "002149.SZ": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "002249.SZ": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "002460.SZ": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "300260.SZ": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "300748.SZ": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "603662.SH": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "688123.SH": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "688322.SH": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "688521.SH": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "688802.SH": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "002378.SZ": [{"date": "2026-12-31", "grade": "C", "score": 54.0}], "300054.SZ": [{"date": "2026-12-31", "grade": "C", "score": 54.0}], "601615.SH": [{"date": "2026-12-31", "grade": "C", "score": 54.0}], "603127.SH": [{"date": "2026-12-31", "grade": "C", "score": 54.0}], "002240.SZ": [{"date": "2026-12-31", "grade": "C", "score": 53.0}], "300100.SZ": [{"date": "2026-12-31", "grade": "C", "score": 53.0}], "300347.SZ": [{"date": "2026-12-31", "grade": "C", "score": 52.0}], "688141.SH": [{"date": "2026-12-31", "grade": "C", "score": 52.0}], "002364.SZ": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "002716.SZ": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "600330.SH": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "603663.SH": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "603920.SH": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "688234.SH": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "688836.SH": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "300377.SZ": [{"date": "2026-12-31", "grade": "C", "score": 50.0}], "600961.SH": [{"date": "2026-12-31", "grade": "C", "score": 50.0}], "603588.SH": [{"date": "2026-12-31", "grade": "C", "score": 50.0}], "688347.SH": [{"date": "2026-12-31", "grade": "C", "score": 50.0}], "002368.SZ": [{"date": "2026-12-31", "grade": "C", "score": 49.0}], "002565.SZ": [{"date": "2026-12-31", "grade": "C", "score": 49.0}], "603169.SH": [{"date": "2026-12-31", "grade": "C", "score": 49.0}], "002046.SZ": [{"date": "2026-12-31", "grade": "C", "score": 48.0}], "300136.SZ": [{"date": "2026-12-31", "grade": "C", "score": 48.0}], "300489.SZ": [{"date": "2026-12-31", "grade": "C", "score": 48.0}], "301018.SZ": [{"date": "2026-12-31", "grade": "C", "score": 48.0}], "002466.SZ": [{"date": "2026-12-31", "grade": "C", "score": 47.0}], "603103.SH": [{"date": "2026-12-31", "grade": "C", "score": 47.0}], "000021.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300602.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300607.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300672.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300803.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300814.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "301217.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "600186.SH": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "600577.SH": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "688213.SH": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300274.SZ": [{"date": "2026-12-31", "grade": "C", "score": 45.0}], "688599.SH": [{"date": "2026-12-31", "grade": "C", "score": 45.0}], "002428.SZ": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "300209.SZ": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "301396.SZ": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "600127.SH": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "688507.SH": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "688536.SH": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "002583.SZ": [{"date": "2026-12-31", "grade": "D", "score": 43.0}], "002354.SZ": [{"date": "2026-12-31", "grade": "D", "score": 42.0}], "301316.SZ": [{"date": "2026-12-31", "grade": "D", "score": 40.0}], "301603.SZ": [{"date": "2026-12-31", "grade": "D", "score": 39.0}], "600392.SH": [{"date": "2026-12-31", "grade": "D", "score": 39.0}], "688820.SH": [{"date": "2026-12-31", "grade": "D", "score": 38.0}], "600498.SH": [{"date": "2026-12-31", "grade": "D", "score": 37.0}], "603690.SH": [{"date": "2026-12-31", "grade": "D", "score": 36.0}], "002273.SZ": [{"date": "2026-12-31", "grade": "D", "score": 34.0}], "000678.SZ": [{"date": "2026-12-31", "grade": "D", "score": 32.0}], "000807.SZ": [{"date": "2026-12-31", "grade": "D", "score": 32.0}], "002491.SZ": [{"date": "2026-12-31", "grade": "D", "score": 32.0}]}}</script>
 
 <div class="topbar">
   <div class="tab active" id="tab0" onclick="setScreen(0)">左侧观察 <b id="tabLeftCount">0</b></div>
@@ -203,6 +210,7 @@ const KEY = 'left_side_watchlist_web';
 const HIST_KEY = 'left_side_grade_history_web';
 const RIGHT_KEY = 'left_side_right_watchlist_web';
 const EVAL_KEY = 'left_side_right_eval_state_web';
+const FAIL_KEY = 'left_side_right_failed_web';
 const INSTALL_KEY = 'left_side_install_closed_web';
 
 let DATA = { today: [], watch: [], as_of: '', generated_at: '' };
@@ -210,7 +218,8 @@ let watch = [];
 let rightList = [];
 let gradeHistory = {};
 let filter = 'today';
-let evalInfo = { windowOpen: false, lastEvalText: '', lastEvalDataDate: '', skippedLate: [] };
+let evalInfo = { windowOpen: false, lastEvalText: '', lastEvalDataDate: '', skippedLate: [], skippedFake: [], failedNow: [] };
+let failHistory = [];
 let screen = 0;
 
 /* ---------------- 本地存储 ---------------- */
@@ -320,6 +329,24 @@ function checkLateStage(item, addedClose){
   const hits = flags.filter(x => x.hit);
   return { late: hits.length > 0, flags: hits };
 }
+/* 转入前：识别冲高回落 / 长上影 / 放量滞涨等疑似假突破（缺指标时自动降级不误伤） */
+function detectFakeBreakout(item){
+  const ind = item && item.indicators || {};
+  const fromHigh = Number(ind.close_from_high_pct), pos = Number(ind.close_pos_in_bar);
+  const upper = Number(ind.upper_shadow_pct), volRatio = Number(ind.vol_ratio_5_20);
+  const change = Number(item && item.change_pct);
+  const reasons = [];
+  if (!isNaN(fromHigh) && !isNaN(pos) && fromHigh >= 2.5 && pos <= 65) {
+    reasons.push(`冲高回落（收盘距最高 ${fromHigh}%，收在当日 ${pos}% 位置）`);
+  }
+  if (!isNaN(upper) && !isNaN(pos) && upper >= 2.0 && pos <= 55) {
+    reasons.push(`长上影线 ${upper}% 且收盘偏弱`);
+  }
+  if (!isNaN(volRatio) && !isNaN(change) && !isNaN(pos) && volRatio >= 1.5 && change < 1.5 && pos <= 55) {
+    reasons.push(`放量滞涨（量比 ${volRatio}、涨幅 ${change}%）`);
+  }
+  return { fake: reasons.length > 0, reasons };
+}
 function checkRightSide(item, rec){
   const s = signalMap(item);
   const trend = s.trend_alignment || {}, pos = s.price_position || {};
@@ -341,10 +368,64 @@ function checkRightSide(item, rec){
   if (item.grade === 'A' || (Number(item.score) || 0) >= 75) confirms.push('A级/≥75分');
   const evaluated = coreOk && confirms.length >= 1;
   const stage = checkLateStage(item, rec && rec.added_close);
-  const reasons = (breakoutOk && evaluated && !stage.late)
+  const fake = detectFakeBreakout(item);
+  const reasons = (breakoutOk && evaluated && !stage.late && !fake.fake)
     ? ['突破确认', '均线多头排列', '重心上移'].concat(confirms) : [];
-  return { hit: breakoutOk && evaluated && !stage.late, breakout: breakoutOk,
-    evaluated, lateStage: stage.late, excludedReasons: stage.flags.map(x => x.label), reasons };
+  return { hit: breakoutOk && evaluated && !stage.late && !fake.fake,
+    breakout: breakoutOk, evaluated, lateStage: stage.late, fakeBreakout: fake.fake,
+    excludedReasons: stage.flags.map(x => x.label), fakeReasons: fake.reasons, reasons };
+}
+/* 转入后：逐日跟踪「待确认 → 有效突破 / 突破失败」，按数据日期推进 */
+function verifyRightEntries(dataDate, byCode){
+  failHistory = loadArr(FAIL_KEY);
+  evalInfo.failedNow = [];
+  if (!dataDate) return;
+  const kept = [];
+  let changed = false;
+  rightList.forEach(entry => {
+    if (!entry.trigger_close) { entry.trigger_close = Number(entry.close) || null; changed = true; }
+    if (!entry.breakout_base_close) { entry.breakout_base_close = Number(entry.close) * 0.96; changed = true; }
+    if (!entry.verify_state) { entry.verify_state = 'pending'; entry.verify_days = 0; changed = true; }
+    const latest = byCode[entry.code];
+    const dDate = dataDate;
+    if (!latest || !dDate || String(dDate) <= String(entry.trigger_date || '')) { kept.push(entry); return; }
+    const close = Number(latest.close), trigger = Number(entry.trigger_close), base = Number(entry.breakout_base_close);
+    const s = signalMap(latest);
+    const trend = s.trend_alignment || {};
+    const ma5 = Number((latest.indicators || {}).ma5);
+    const distHigh = Number((latest.indicators || {}).distance_to_high60);
+    const fails = [];
+    if (base > 0 && close > 0 && close <= base) fails.push('跌回左侧加入价，突破涨幅全部回吐');
+    if (trigger > 0 && close > 0 && close < trigger * 0.97) fails.push('较突破确认价回落 ≥3%');
+    if (!isNaN(distHigh) && distHigh >= 6) fails.push(`距 60 日高点回落 ${distHigh}%，冲高走弱`);
+    if (trend.passed === false && !isNaN(ma5) && close < ma5) fails.push('均线多头被破坏且跌破 MA5');
+    if (fails.length) {
+      failHistory.unshift({ code: entry.code, name: entry.name, fail_date: dDate, trigger_date: entry.trigger_date,
+        trigger_close: trigger, close: close, reasons: fails });
+      failHistory = failHistory.slice(0, 8);
+      saveArr(FAIL_KEY, failHistory);
+      evalInfo.failedNow.push({ name: entry.name, reasons: fails });
+      changed = true;
+      return; // 突破失败，移出右侧观察池
+    }
+    entry.verify_days = (Number(entry.verify_days) || 0) + 1;
+    entry.verify_history = (entry.verify_history || []).concat([{ date: dDate, close: close }]).slice(-7);
+    const fake = detectFakeBreakout(latest);
+    if (entry.verify_state === 'pending' && entry.verify_days >= 2 && !!trend.passed &&
+        (!trigger || close >= trigger * 0.97) && !fake.fake) {
+      entry.verify_state = 'confirmed';
+      entry.confirm_note = '连续 2 个交易日站稳突破位，均线多头保持';
+    } else if (entry.verify_state === 'pending') {
+      entry.confirm_note = fake.fake ? ('当日疑似冲高回落：' + fake.reasons.join('；')) :
+        `待确认：已跟踪 ${entry.verify_days} 个交易日，需连续 2 日站稳突破位`;
+    } else {
+      entry.confirm_note = '有效突破：已站稳突破位；若跌破确认价 3% 或回到加入价将自动移出';
+    }
+    kept.push(entry);
+    changed = true;
+  });
+  rightList = kept;
+  if (changed) saveRight(rightList);
 }
 function syncRightSide(force){
   const st = loadObj(EVAL_KEY);
@@ -356,7 +437,9 @@ function syncRightSide(force){
     lastText = (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日 ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
   }
   rightList = loadRight();
-  evalInfo = { windowOpen: nowOpen, lastEvalText: lastText, lastEvalDataDate: st.last_eval_data_date || '', skippedLate: [] };
+  failHistory = loadArr(FAIL_KEY);
+  evalInfo = { windowOpen: nowOpen, lastEvalText: lastText, lastEvalDataDate: st.last_eval_data_date || '',
+    skippedLate: [], skippedFake: [], failedNow: [] };
   if (!force) {
     if (!nowOpen) return;
     if (!dataDate) return;
@@ -378,13 +461,20 @@ function syncRightSide(force){
       evalInfo.skippedLate.push({ name: latest.name || rec.name, reasons: v.excludedReasons });
       kept.push(rec); return;
     }
+    if (v.fakeBreakout) {
+      evalInfo.skippedFake.push({ name: latest.name || rec.name, reasons: v.fakeReasons });
+      kept.push(rec); return;
+    }
     if (!v.hit) { kept.push(rec); return; }
     const entry = {
       code: rec.code, name: latest.name || rec.name, sector: latest.sector || rec.sector,
       grade: latest.grade, score: latest.score, close: latest.close, change_pct: latest.change_pct,
       date: dDate, left_added_date: rec.added_date, left_days: calcWatchDays(rec.added_at),
       breakout_base_close: rec.added_close, trigger_date: dDate, trigger_at: Date.now(),
-      reasons: v.reasons, signals: latest.signals || []
+      trigger_close: Number(latest.close) || null,
+      verify_state: 'pending', verify_days: 0, verify_history: [],
+      confirm_note: '待确认：需连续 2 个交易日站稳突破位（今日转入）',
+      reasons: v.reasons, signals: latest.signals || [], indicators: latest.indicators || {}
     };
     const idx = rightList.findIndex(x => x.code === rec.code);
     if (idx >= 0) rightList[idx] = entry; else rightList.unshift(entry);
@@ -398,14 +488,17 @@ function syncRightSide(force){
       entry.grade = latest.grade; entry.score = latest.score; entry.close = latest.close;
       entry.change_pct = latest.change_pct; entry.date = dDate;
       if (latest.signals && latest.signals.length) entry.signals = latest.signals;
+      if (latest.indicators) entry.indicators = latest.indicators;
     }
   });
+  verifyRightEntries(dataDate, byCode);
   if (moved.length || leftChanged) { watch = kept; saveWatch(watch); }
   saveRight(rightList);
   if (dataDate) saveObj(EVAL_KEY, { last_eval_data_date: dataDate, last_eval_at: Date.now() });
   evalInfo.lastEvalText = (cstNow().getUTCMonth()+1) + '月' + cstNow().getUTCDate() + '日 ' + pad2(cstNow().getUTCHours()) + ':' + pad2(cstNow().getUTCMinutes());
   evalInfo.lastEvalDataDate = dataDate;
-  if (moved.length) showToast('右侧转入：' + moved.map(x => x.name).join('、'));
+  if (moved.length) showToast('右侧转入（待确认）：' + moved.map(x => x.name).join('、'));
+  if (evalInfo.failedNow.length) showToast('突破失败已移出：' + evalInfo.failedNow.map(x => x.name).join('、'));
 }
 
 /* ---------------- 数据加载与渲染 ---------------- */
@@ -522,6 +615,10 @@ function rightCardHtml(it){
   const pct = Math.max(4, Math.min(100, Number(it.score) || 0));
   const chg = Number(it.change_pct || 0);
   const late = checkLateStage(it, it.breakout_base_close);
+  const state = it.verify_state || 'pending';
+  const stateTag = state === 'confirmed'
+    ? '<span class="tag confirmed">✓ 有效突破</span>'
+    : '<span class="tag pending">⏳ 待确认</span>';
   const sigs = (it.signals || []).slice(0, 6).map(s => `
     <li><span class="nm2"><i class="dot ${s.passed ? 'ok' : 'no'}"></i>${s.name}</span>
         <span class="dt">${s.detail || ''}</span></li>`).join('');
@@ -532,7 +629,7 @@ function rightCardHtml(it){
       <div class="grade g-${it.grade}">${it.grade}</div>
     </div>
     <div class="tags">
-      <span class="tag amber">右侧观察</span>
+      ${stateTag}
       <span class="tag">${it.date || ''}</span>
       <span class="tag">收盘 ${it.close}</span>
       <span class="tag">${chg >= 0 ? '+' : ''}${chg}%</span>
@@ -543,6 +640,10 @@ function rightCardHtml(it){
       <div class="progress"><div class="fill" style="width:${pct}%"></div></div>
       <span class="pts">${it.score} 分</span>
       <button class="btn remove" onclick="removeRight('${it.code}')">移出右侧观察</button>
+    </div>
+    <div class="verifyline ${state === 'confirmed' ? 'ok' : ''}">
+      ${state === 'confirmed' ? '✓ ' : '⏳ '}${it.confirm_note || (state === 'confirmed' ? '有效突破：已站稳突破位' : '待确认：需连续 2 个交易日站稳突破位')}
+      ${it.verify_days ? `<br>跟踪进度：第 ${it.verify_days} 个交易日 · 突破确认价 ${it.trigger_close || '-'}` : ''}
     </div>
     ${it.reasons && it.reasons.length ? `<div class="reasons"><div class="t">转入原因（${it.trigger_date || it.date}）</div><div class="c">${it.reasons.join(' / ')}</div></div>` : ''}
     ${late.late ? `<div class="latebox">⚠ 右侧末期风险：${late.flags.map(x => x.label).join('；')}。注意高位回落风险。</div>` : ''}
@@ -556,10 +657,24 @@ function renderRight(){
     ? (evalInfo.lastEvalText ? '上次评估 ' + evalInfo.lastEvalText + '（按数据日期每日一次）' : '16:00 评估窗口已开启，打开页面即自动评估')
     : '尚未到 16:00，收盘数据定格后自动评估';
   let html = `<div class="meta">数据截至 ${DATA.as_of || '-'} · 评估时间：交易日 16:00 · ${status}</div>`;
+  const pendingN = rightList.filter(x => (x.verify_state || 'pending') === 'pending').length;
+  const confirmedN = rightList.length - pendingN;
+  if (rightList.length) html += `<div class="verifysum">右侧池 ${rightList.length} 只：待确认 ${pendingN} 只 · 有效突破 ${confirmedN} 只 · 近 7 条突破失败记录 ${failHistory.length} 条</div>`;
+  if (evalInfo.skippedFake && evalInfo.skippedFake.length) {
+    html += `<div class="latebox">疑似假突破（已拦截，不转入）：${evalInfo.skippedFake.map(x => x.name + '（' + x.reasons[0] + '）').join('；')}</div>`;
+  }
+  if (evalInfo.failedNow && evalInfo.failedNow.length) {
+    html += `<div class="latebox">突破失败已自动移出：${evalInfo.failedNow.map(x => x.name + '（' + x.reasons[0] + '）').join('；')}</div>`;
+  }
   if (evalInfo.skippedLate && evalInfo.skippedLate.length) {
     html += `<div class="latebox">已跳过末期高位（不转入右侧观察）：${evalInfo.skippedLate.map(x => x.name + '（' + x.reasons[0] + '）').join('；')}</div>`;
   }
-  html += `<div class="rule-tip">筛选规则：① 先确认突破（较加入价或当日涨幅 ≥3%，且触及/突破阶段高点）；② 突破后再评估（均线多头排列 + 重心上移 + 放量/资金/强度任一确认）；③ 排除右侧末期（涨幅≥20%、偏离MA5≥7%、连涨≥4天且涨幅≥4%、高位放量震荡、均线离散≥10%）。三步都通过才自动转入，并从左侧观察移出。</div>`;
+  html += `<div class="rule-tip">筛选规则：① 先确认突破（较加入价或当日涨幅 ≥3%，且触及/突破阶段高点）；② 排除假突破（冲高回落、长上影滞涨、放量滞涨）；③ 突破后再评估（均线多头排列 + 重心上移 + 放量/资金/强度任一确认）并排除右侧末期；④ 转入后先标「待确认」，连续 2 个交易日站稳突破位且均线多头保持才转「有效突破」，若跌回加入价、较确认价回落 ≥3%、距 60 日高点回落 ≥6% 或均线走坏跌破 MA5 则判「突破失败」并自动移出。</div>`;
+  if (failHistory.length) {
+    html += `<div class="meta" style="margin-top:14px">近期突破失败记录</div>`;
+    html += failHistory.slice(0, 4).map(f =>
+      `<div class="latebox" style="margin-top:6px">${f.name}（${f.code}）· ${f.fail_date} 失败：${f.reasons.join('；')}</div>`).join('');
+  }
   if (!rightList.length) {
     html += '<div class="empty">右侧观察池暂无股票<br>当左侧观察的股票突破并满足右侧初期/中期条件时，16:00 后自动转入这里</div>';
   } else {
@@ -750,6 +865,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   if (changed) saveWatch(watch);
   rightList = loadRight();
+  failHistory = loadArr(FAIL_KEY);
   syncRightSide(false);
   snapshotHistory();
 
