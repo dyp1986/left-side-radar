@@ -143,12 +143,33 @@
     background:rgba(15,23,42,.88);color:#fff;font-size:12px;padding:6px 14px;border-radius:999px;
     opacity:0;transition:.25s;pointer-events:none;z-index:50;white-space:nowrap}
   .refreshbar.show{opacity:1}
+  .market-box{margin:10px 12px 0;background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:10px 12px;box-shadow:0 1px 4px rgba(15,23,42,.04)}
+  .market-box.r{background:#fffbeb;border-color:#fde68a}
+  .mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .mtitle{font-size:12.5px;font-weight:700;color:#0f172a}
+  .mlevel{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+  .mlevel.strong{background:#dcfce7;color:#15803d}
+  .mlevel.neutral{background:#e0f2fe;color:#0369a1}
+  .mlevel.weak{background:#fef3c7;color:#b45309}
+  .mlevel.risk_off{background:#fee2e2;color:#b91c1c}
+  .mmetrics{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .mmetric{font-size:11px;color:#334155;background:#f1f5f9;padding:3px 8px;border-radius:6px}
+  .mmetric.up{color:#b91c1c;background:#fef2f2}
+  .mmetric.down{color:#15803d;background:#f0fdf4}
+  .mpolicy{margin-top:7px;font-size:11px;color:#475569;line-height:1.45}
+  .msectors{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .msector{font-size:10.5px;color:#9a3412;background:#ffedd5;padding:2px 7px;border-radius:999px}
+  .newsline{margin-top:7px;font-size:11px;line-height:1.45;color:#475569;padding-top:6px;border-top:1px dashed var(--line)}
+  .newsline .pos{color:#b91c1c;font-weight:600}
+  .newsline .neg{color:#15803d;font-weight:600}
+  .newsline .hd{color:#64748b;font-size:10.5px}
 </style>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
-<script type="application/json" id="embedded-data">{"generated_at": "2027-01-02 20:27:14", "as_of": "2026-12-31", "count": 4, "stage": "scan", "scan_date": "2027-01-02", "today_empty": false, "today": [{"code": "000969.SZ", "name": "安泰科技", "sector": "全市场", "date": "2026-12-31", "close": 15.91, "change_pct": 2.18, "score": 82.0, "grade": "A", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 19.0, "max_score": 20, "detail": "5日均量/20日均量=0.95（温和缩量）；5日均量/20日峰量=0.57；近5日平均振幅=4.02%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": false, "score": 4.0, "max_score": 15, "detail": "MA5/10/20离散度=2.00%"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 15.0, "max_score": 15, "detail": "偏离MA5=+2.63%；股价贴近MA5运行；MA5≥MA20，重心上移（25日线5日斜率+0.62%/日）"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 12.0, "max_score": 15, "detail": "距60日高点=1.18%；平台天数=18天；连涨=1天"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": true, "score": 10.0, "max_score": 10, "detail": "MA5=15.50 MA10=15.49 MA20=15.20"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 10, "max_score": 10, "detail": "近6日净流入天数=5"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 12.0, "max_score": 15, "detail": "板块强度=83；人气值=6864"}], "indicators": {"ma5": 15.5, "ma10": 15.49, "ma20": 15.2, "ma25": 15.01, "vol_ratio_5_20": 0.95, "amplitude_5": 4.02, "distance_to_high60": 1.18, "ma25_slope_5": 0.621, "platform_days": 18, "up_days_streak": 1, "upper_shadow_pct": 0.06, "close_from_high_pct": 0.06, "close_pos_in_bar": 98.6, "high60": 16.1}, "capital_net_inflow_days": 5, "sector_strength": 83, "popularity": 6864, "type": "latest"}, {"code": "300628.SZ", "name": "亿联网络", "sector": "全市场", "date": "2026-12-31", "close": 49.5, "change_pct": 2.4, "score": 73.0, "grade": "B", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 19.0, "max_score": 20, "detail": "5日均量/20日均量=0.91（温和缩量）；5日均量/20日峰量=0.44；近5日平均振幅=3.85%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": false, "score": 0.0, "max_score": 15, "detail": "MA5/10/20离散度=6.34%"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 11.0, "max_score": 15, "detail": "偏离MA5=+4.45%；MA5≥MA20，重心上移（25日线5日斜率+0.70%/日）"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 15, "max_score": 15, "detail": "距60日高点=2.56%；平台天数=7天；连涨=2天；接近/突破20日高点"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": true, "score": 10.0, "max_score": 10, "detail": "MA5=47.39 MA10=46.32 MA20=44.57"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 6, "max_score": 10, "detail": "近6日净流入天数=3"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 12.0, "max_score": 15, "detail": "板块强度=92；人气值=7025"}], "indicators": {"ma5": 47.39, "ma10": 46.32, "ma20": 44.57, "ma25": 44.13, "vol_ratio_5_20": 0.91, "amplitude_5": 3.85, "distance_to_high60": 2.56, "ma25_slope_5": 0.695, "platform_days": 7, "up_days_streak": 2, "upper_shadow_pct": 2.63, "close_from_high_pct": 2.56, "close_pos_in_bar": 56.7, "high60": 50.8}, "capital_net_inflow_days": 3, "sector_strength": 92, "popularity": 7025, "type": "latest"}, {"code": "002624.SZ", "name": "完美世界", "sector": "全市场", "date": "2026-12-31", "close": 9.21, "change_pct": 2.56, "score": 71.0, "grade": "B", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 20, "max_score": 20, "detail": "5日均量/20日均量=0.76（缩量）；5日均量/20日峰量=0.37；近5日平均振幅=2.62%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": true, "score": 15.0, "max_score": 15, "detail": "MA5/10/20离散度=1.13%；均线粘合；25日线走平（5日斜率+0.09%/日）"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 8.0, "max_score": 15, "detail": "偏离MA5=+1.43%；股价贴近MA5运行"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 8.0, "max_score": 15, "detail": "距60日高点=20.60%；平台天数=19天；连涨=1天"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": false, "score": 4.0, "max_score": 10, "detail": "MA5=9.08 MA10=9.18 MA20=9.17"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 6, "max_score": 10, "detail": "近6日净流入天数=3"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 10.0, "max_score": 15, "detail": "板块强度=73；人气值=2275"}], "indicators": {"ma5": 9.08, "ma10": 9.18, "ma20": 9.17, "ma25": 9.16, "vol_ratio_5_20": 0.76, "amplitude_5": 2.62, "distance_to_high60": 20.6, "ma25_slope_5": 0.086, "platform_days": 19, "up_days_streak": 1, "upper_shadow_pct": 0.11, "close_from_high_pct": 0.11, "close_pos_in_bar": 96.2, "high60": 11.6}, "capital_net_inflow_days": 3, "sector_strength": 73, "popularity": 2275, "type": "latest"}], "watch": [{"code": "002555.SZ", "name": "三七互娱", "sector": "全市场", "date": "2026-12-31", "close": 14.98, "change_pct": 2.46, "score": 71.0, "grade": "B", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 20, "max_score": 20, "detail": "5日均量/20日均量=0.60（缩量）；5日均量/20日峰量=0.29；近5日平均振幅=2.34%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": true, "score": 8.0, "max_score": 15, "detail": "MA5/10/20离散度=1.40%；均线粘合"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 15.0, "max_score": 15, "detail": "偏离MA5=+1.92%；股价贴近MA5运行；MA5≥MA20，重心上移（25日线5日斜率+0.24%/日）"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 8.0, "max_score": 15, "detail": "距60日高点=14.60%；平台天数=19天；连涨=1天"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": false, "score": 4.0, "max_score": 10, "detail": "MA5=14.70 MA10=14.73 MA20=14.52"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 4, "max_score": 10, "detail": "近6日净流入天数=2"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 12.0, "max_score": 15, "detail": "板块强度=80；人气值=4935"}], "indicators": {"ma5": 14.7, "ma10": 14.73, "ma20": 14.52, "ma25": 14.45, "vol_ratio_5_20": 0.6, "amplitude_5": 2.34, "distance_to_high60": 14.6, "ma25_slope_5": 0.241, "platform_days": 19, "up_days_streak": 1, "upper_shadow_pct": 0.07, "close_from_high_pct": 0.07, "close_pos_in_bar": 97.6, "high60": 17.54}, "capital_net_inflow_days": 2, "sector_strength": 80, "popularity": 4935, "type": "latest"}], "grade_history": {"002555.SZ": [{"date": "2026-12-31", "grade": "B", "score": 71.0}], "000969.SZ": [{"date": "2026-12-31", "grade": "A", "score": 82.0}], "300628.SZ": [{"date": "2026-12-31", "grade": "B", "score": 73.0}], "002624.SZ": [{"date": "2026-12-31", "grade": "B", "score": 71.0}], "301252.SZ": [{"date": "2026-12-31", "grade": "B", "score": 69.0}], "600219.SH": [{"date": "2026-12-31", "grade": "B", "score": 68.0}], "002497.SZ": [{"date": "2026-12-31", "grade": "B", "score": 67.0}], "002896.SZ": [{"date": "2026-12-31", "grade": "B", "score": 67.0}], "002353.SZ": [{"date": "2026-12-31", "grade": "B", "score": 65.0}], "002432.SZ": [{"date": "2026-12-31", "grade": "B", "score": 65.0}], "600489.SH": [{"date": "2026-12-31", "grade": "B", "score": 65.0}], "688049.SH": [{"date": "2026-12-31", "grade": "B", "score": 64.0}], "001232.SZ": [{"date": "2026-12-31", "grade": "B", "score": 63.0}], "688333.SH": [{"date": "2026-12-31", "grade": "B", "score": 63.0}], "300085.SZ": [{"date": "2026-12-31", "grade": "B", "score": 61.0}], "300320.SZ": [{"date": "2026-12-31", "grade": "B", "score": 61.0}], "002192.SZ": [{"date": "2026-12-31", "grade": "B", "score": 60.0}], "688559.SH": [{"date": "2026-12-31", "grade": "C", "score": 59.0}], "002931.SZ": [{"date": "2026-12-31", "grade": "C", "score": 57.0}], "600120.SH": [{"date": "2026-12-31", "grade": "C", "score": 57.0}], "600497.SH": [{"date": "2026-12-31", "grade": "C", "score": 57.0}], "002149.SZ": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "002249.SZ": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "002460.SZ": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "300260.SZ": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "300748.SZ": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "603662.SH": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "688123.SH": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "688322.SH": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "688521.SH": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "688802.SH": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "002378.SZ": [{"date": "2026-12-31", "grade": "C", "score": 54.0}], "300054.SZ": [{"date": "2026-12-31", "grade": "C", "score": 54.0}], "601615.SH": [{"date": "2026-12-31", "grade": "C", "score": 54.0}], "603127.SH": [{"date": "2026-12-31", "grade": "C", "score": 54.0}], "002240.SZ": [{"date": "2026-12-31", "grade": "C", "score": 53.0}], "300100.SZ": [{"date": "2026-12-31", "grade": "C", "score": 53.0}], "300347.SZ": [{"date": "2026-12-31", "grade": "C", "score": 52.0}], "688141.SH": [{"date": "2026-12-31", "grade": "C", "score": 52.0}], "002364.SZ": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "002716.SZ": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "600330.SH": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "603663.SH": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "603920.SH": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "688234.SH": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "688836.SH": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "300377.SZ": [{"date": "2026-12-31", "grade": "C", "score": 50.0}], "600961.SH": [{"date": "2026-12-31", "grade": "C", "score": 50.0}], "603588.SH": [{"date": "2026-12-31", "grade": "C", "score": 50.0}], "688347.SH": [{"date": "2026-12-31", "grade": "C", "score": 50.0}], "002368.SZ": [{"date": "2026-12-31", "grade": "C", "score": 49.0}], "002565.SZ": [{"date": "2026-12-31", "grade": "C", "score": 49.0}], "603169.SH": [{"date": "2026-12-31", "grade": "C", "score": 49.0}], "002046.SZ": [{"date": "2026-12-31", "grade": "C", "score": 48.0}], "300136.SZ": [{"date": "2026-12-31", "grade": "C", "score": 48.0}], "300489.SZ": [{"date": "2026-12-31", "grade": "C", "score": 48.0}], "301018.SZ": [{"date": "2026-12-31", "grade": "C", "score": 48.0}], "002466.SZ": [{"date": "2026-12-31", "grade": "C", "score": 47.0}], "603103.SH": [{"date": "2026-12-31", "grade": "C", "score": 47.0}], "000021.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300602.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300607.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300672.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300803.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300814.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "301217.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "600186.SH": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "600577.SH": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "688213.SH": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300274.SZ": [{"date": "2026-12-31", "grade": "C", "score": 45.0}], "688599.SH": [{"date": "2026-12-31", "grade": "C", "score": 45.0}], "002428.SZ": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "300209.SZ": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "301396.SZ": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "600127.SH": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "688507.SH": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "688536.SH": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "002583.SZ": [{"date": "2026-12-31", "grade": "D", "score": 43.0}], "002354.SZ": [{"date": "2026-12-31", "grade": "D", "score": 42.0}], "301316.SZ": [{"date": "2026-12-31", "grade": "D", "score": 40.0}], "301603.SZ": [{"date": "2026-12-31", "grade": "D", "score": 39.0}], "600392.SH": [{"date": "2026-12-31", "grade": "D", "score": 39.0}], "688820.SH": [{"date": "2026-12-31", "grade": "D", "score": 38.0}], "600498.SH": [{"date": "2026-12-31", "grade": "D", "score": 37.0}], "603690.SH": [{"date": "2026-12-31", "grade": "D", "score": 36.0}], "002273.SZ": [{"date": "2026-12-31", "grade": "D", "score": 34.0}], "000678.SZ": [{"date": "2026-12-31", "grade": "D", "score": 32.0}], "000807.SZ": [{"date": "2026-12-31", "grade": "D", "score": 32.0}], "002491.SZ": [{"date": "2026-12-31", "grade": "D", "score": 32.0}]}}</script>
+<script type="application/json" id="embedded-data">{"generated_at": "2027-01-02 20:38:55", "as_of": "2026-12-31", "count": 4, "stage": "watch", "scan_date": "2027-01-02", "today_empty": false, "today": [{"code": "000969.SZ", "name": "安泰科技", "sector": "全市场", "date": "2026-12-31", "close": 15.91, "change_pct": 2.18, "score": 82.0, "grade": "A", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 19.0, "max_score": 20, "detail": "5日均量/20日均量=0.95（温和缩量）；5日均量/20日峰量=0.57；近5日平均振幅=4.02%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": false, "score": 4.0, "max_score": 15, "detail": "MA5/10/20离散度=2.00%"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 15.0, "max_score": 15, "detail": "偏离MA5=+2.63%；股价贴近MA5运行；MA5≥MA20，重心上移（25日线5日斜率+0.62%/日）"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 12.0, "max_score": 15, "detail": "距60日高点=1.18%；平台天数=18天；连涨=1天"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": true, "score": 10.0, "max_score": 10, "detail": "MA5=15.50 MA10=15.49 MA20=15.20"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 10, "max_score": 10, "detail": "近6日净流入天数=5"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 12.0, "max_score": 15, "detail": "板块强度=83；人气值=6864"}], "indicators": {"ma5": 15.5, "ma10": 15.49, "ma20": 15.2, "ma25": 15.01, "vol_ratio_5_20": 0.95, "amplitude_5": 4.02, "distance_to_high60": 1.18, "ma25_slope_5": 0.621, "platform_days": 18, "up_days_streak": 1, "upper_shadow_pct": 0.06, "close_from_high_pct": 0.06, "close_pos_in_bar": 98.6, "high60": 16.1}, "capital_net_inflow_days": 5, "sector_strength": 83, "popularity": 6864, "type": "latest"}, {"code": "300628.SZ", "name": "亿联网络", "sector": "全市场", "date": "2026-12-31", "close": 49.5, "change_pct": 2.4, "score": 73.0, "grade": "B", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 19.0, "max_score": 20, "detail": "5日均量/20日均量=0.91（温和缩量）；5日均量/20日峰量=0.44；近5日平均振幅=3.85%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": false, "score": 0.0, "max_score": 15, "detail": "MA5/10/20离散度=6.34%"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 11.0, "max_score": 15, "detail": "偏离MA5=+4.45%；MA5≥MA20，重心上移（25日线5日斜率+0.70%/日）"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 15, "max_score": 15, "detail": "距60日高点=2.56%；平台天数=7天；连涨=2天；接近/突破20日高点"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": true, "score": 10.0, "max_score": 10, "detail": "MA5=47.39 MA10=46.32 MA20=44.57"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 6, "max_score": 10, "detail": "近6日净流入天数=3"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 12.0, "max_score": 15, "detail": "板块强度=92；人气值=7025"}], "indicators": {"ma5": 47.39, "ma10": 46.32, "ma20": 44.57, "ma25": 44.13, "vol_ratio_5_20": 0.91, "amplitude_5": 3.85, "distance_to_high60": 2.56, "ma25_slope_5": 0.695, "platform_days": 7, "up_days_streak": 2, "upper_shadow_pct": 2.63, "close_from_high_pct": 2.56, "close_pos_in_bar": 56.7, "high60": 50.8}, "capital_net_inflow_days": 3, "sector_strength": 92, "popularity": 7025, "type": "latest"}, {"code": "002624.SZ", "name": "完美世界", "sector": "全市场", "date": "2026-12-31", "close": 9.21, "change_pct": 2.56, "score": 71.0, "grade": "B", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 20, "max_score": 20, "detail": "5日均量/20日均量=0.76（缩量）；5日均量/20日峰量=0.37；近5日平均振幅=2.62%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": true, "score": 15.0, "max_score": 15, "detail": "MA5/10/20离散度=1.13%；均线粘合；25日线走平（5日斜率+0.09%/日）"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 8.0, "max_score": 15, "detail": "偏离MA5=+1.43%；股价贴近MA5运行"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 8.0, "max_score": 15, "detail": "距60日高点=20.60%；平台天数=19天；连涨=1天"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": false, "score": 4.0, "max_score": 10, "detail": "MA5=9.08 MA10=9.18 MA20=9.17"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 6, "max_score": 10, "detail": "近6日净流入天数=3"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 10.0, "max_score": 15, "detail": "板块强度=73；人气值=2275"}], "indicators": {"ma5": 9.08, "ma10": 9.18, "ma20": 9.17, "ma25": 9.16, "vol_ratio_5_20": 0.76, "amplitude_5": 2.62, "distance_to_high60": 20.6, "ma25_slope_5": 0.086, "platform_days": 19, "up_days_streak": 1, "upper_shadow_pct": 0.11, "close_from_high_pct": 0.11, "close_pos_in_bar": 96.2, "high60": 11.6}, "capital_net_inflow_days": 3, "sector_strength": 73, "popularity": 2275, "type": "latest"}], "watch": [{"code": "002555.SZ", "name": "三七互娱", "sector": "全市场", "date": "2026-12-31", "close": 14.98, "change_pct": 2.46, "score": 67.0, "grade": "B", "passed_count": 6, "signals": [{"key": "shrink_volume", "name": "缩量整理 / 地量横盘", "passed": true, "score": 20, "max_score": 20, "detail": "5日均量/20日均量=0.60（缩量）；5日均量/20日峰量=0.29；近5日平均振幅=2.34%"}, {"key": "ma_flat", "name": "均线粘合 / 均价线走平", "passed": true, "score": 8.0, "max_score": 15, "detail": "MA5/10/20离散度=1.40%；均线粘合"}, {"key": "price_position", "name": "股价贴近均价线 / 重心上移", "passed": true, "score": 15.0, "max_score": 15, "detail": "偏离MA5=+1.92%；股价贴近MA5运行；MA5≥MA20，重心上移（25日线5日斜率+0.24%/日）"}, {"key": "platform_high", "name": "平台整理 / 接近阶段新高", "passed": true, "score": 8.0, "max_score": 15, "detail": "距60日高点=14.60%；平台天数=19天；连涨=1天"}, {"key": "trend_alignment", "name": "短中期均线多头排列", "passed": false, "score": 4.0, "max_score": 10, "detail": "MA5=14.70 MA10=14.73 MA20=14.52"}, {"key": "capital_inflow", "name": "主力资金持续净流入", "passed": true, "score": 4, "max_score": 10, "detail": "近6日净流入天数=2"}, {"key": "theme_strength", "name": "板块题材处于风口", "passed": true, "score": 8.0, "max_score": 15, "detail": "板块强度=60；人气值=4935"}], "indicators": {"ma5": 14.7, "ma10": 14.73, "ma20": 14.52, "ma25": 14.45, "vol_ratio_5_20": 0.6, "amplitude_5": 2.34, "distance_to_high60": 14.6, "ma25_slope_5": 0.241, "platform_days": 19, "up_days_streak": 1, "upper_shadow_pct": 0.07, "close_from_high_pct": 0.07, "close_pos_in_bar": 97.6, "high60": 17.54}, "capital_net_inflow_days": 2, "sector_strength": 60, "popularity": 4935, "type": "latest"}], "note": "今天已完成全市场筛选，本次只更新观察池", "market": {"date": "2026-12-31", "generated_at": "2027-01-02 20:38:56", "indices": [{"name": "上证指数", "code": "000001", "close": 3610.97, "change_pct": 0.76, "amount_yi": 6041.2}, {"name": "深证成指", "code": "399001", "close": 10497.77, "change_pct": 1.68, "amount_yi": 7052.6}, {"name": "创业板指", "code": "399006", "close": 2227.2, "change_pct": 1.45, "amount_yi": 3102.3}], "sh_change_pct": 0.76, "cyb_change_pct": 1.45, "amount_yi": 13093.8, "up_count": 4431, "total_count": 5220, "up_ratio": 84.9, "hot_sectors": [{"name": "网络安全", "type": "概念", "change_pct": 6.98, "main_inflow_yi": 116.67, "leader": "迪普科技"}, {"name": "计算机", "type": "行业", "change_pct": 6.16, "main_inflow_yi": 128.77, "leader": "迪普科技"}, {"name": "国产软件", "type": "概念", "change_pct": 5.96, "main_inflow_yi": 83.74, "leader": "迪普科技"}, {"name": "云计算", "type": "概念", "change_pct": 5.9, "main_inflow_yi": 116.59, "leader": "迪普科技"}, {"name": "量子通信", "type": "概念", "change_pct": 5.87, "main_inflow_yi": 42.86, "leader": "奇安信-U"}, {"name": "大数据", "type": "概念", "change_pct": 4.89, "main_inflow_yi": 117.65, "leader": "奇安信-U"}, {"name": "有色金属", "type": "行业", "change_pct": 4.26, "main_inflow_yi": 51.38, "leader": "洛阳钼业"}, {"name": "区块链", "type": "概念", "change_pct": 4.24, "main_inflow_yi": 89.82, "leader": "奇安信-U"}, {"name": "车联网(车路协同)", "type": "概念", "change_pct": 4.0, "main_inflow_yi": 84.73, "leader": "奇安信-U"}, {"name": "智慧城市", "type": "概念", "change_pct": 3.82, "main_inflow_yi": 84.52, "leader": "盛邦安全"}], "top_sector": "网络安全", "stock_news": {"300628.SZ": {"level": "neutral", "positive": [], "negative": [], "headline": "", "checked": 0}, "002624.SZ": {"level": "neutral", "positive": [], "negative": [], "headline": "2026-12-29 完美世界:关于认购投资基金份额的公告", "checked": 11}, "000969.SZ": {"level": "positive", "positive": ["回购", "增资"], "negative": [], "headline": "2026-12-22 安泰科技:安泰科技股份有限公司关于部分限制性股票回购注销完成的公告", "checked": 11}, "002555.SZ": {"level": "positive", "positive": ["增资", "回购"], "negative": [], "headline": "2026-12-16 三七互娱:关于全资子公司拟向安义金浦景杉创业投资合伙企业(有限合伙)投资的公告", "checked": 4}}, "score": 89.9, "level": "strong", "level_text": "强势", "policy": "正常转入", "avg_change_pct": 1.1}, "grade_history": {"002555.SZ": [{"date": "2026-12-31", "grade": "B", "score": 67.0}], "000969.SZ": [{"date": "2026-12-31", "grade": "A", "score": 82.0}], "300628.SZ": [{"date": "2026-12-31", "grade": "B", "score": 73.0}], "002624.SZ": [{"date": "2026-12-31", "grade": "B", "score": 71.0}], "301252.SZ": [{"date": "2026-12-31", "grade": "B", "score": 69.0}], "600219.SH": [{"date": "2026-12-31", "grade": "B", "score": 68.0}], "002497.SZ": [{"date": "2026-12-31", "grade": "B", "score": 67.0}], "002896.SZ": [{"date": "2026-12-31", "grade": "B", "score": 67.0}], "002353.SZ": [{"date": "2026-12-31", "grade": "B", "score": 65.0}], "002432.SZ": [{"date": "2026-12-31", "grade": "B", "score": 65.0}], "600489.SH": [{"date": "2026-12-31", "grade": "B", "score": 65.0}], "688049.SH": [{"date": "2026-12-31", "grade": "B", "score": 64.0}], "001232.SZ": [{"date": "2026-12-31", "grade": "B", "score": 63.0}], "688333.SH": [{"date": "2026-12-31", "grade": "B", "score": 63.0}], "300085.SZ": [{"date": "2026-12-31", "grade": "B", "score": 61.0}], "300320.SZ": [{"date": "2026-12-31", "grade": "B", "score": 61.0}], "002192.SZ": [{"date": "2026-12-31", "grade": "B", "score": 60.0}], "688559.SH": [{"date": "2026-12-31", "grade": "C", "score": 59.0}], "002931.SZ": [{"date": "2026-12-31", "grade": "C", "score": 57.0}], "600120.SH": [{"date": "2026-12-31", "grade": "C", "score": 57.0}], "600497.SH": [{"date": "2026-12-31", "grade": "C", "score": 57.0}], "002149.SZ": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "002249.SZ": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "002460.SZ": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "300260.SZ": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "300748.SZ": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "603662.SH": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "688123.SH": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "688322.SH": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "688521.SH": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "688802.SH": [{"date": "2026-12-31", "grade": "C", "score": 55.0}], "002378.SZ": [{"date": "2026-12-31", "grade": "C", "score": 54.0}], "300054.SZ": [{"date": "2026-12-31", "grade": "C", "score": 54.0}], "601615.SH": [{"date": "2026-12-31", "grade": "C", "score": 54.0}], "603127.SH": [{"date": "2026-12-31", "grade": "C", "score": 54.0}], "002240.SZ": [{"date": "2026-12-31", "grade": "C", "score": 53.0}], "300100.SZ": [{"date": "2026-12-31", "grade": "C", "score": 53.0}], "300347.SZ": [{"date": "2026-12-31", "grade": "C", "score": 52.0}], "688141.SH": [{"date": "2026-12-31", "grade": "C", "score": 52.0}], "002364.SZ": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "002716.SZ": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "600330.SH": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "603663.SH": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "603920.SH": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "688234.SH": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "688836.SH": [{"date": "2026-12-31", "grade": "C", "score": 51.0}], "300377.SZ": [{"date": "2026-12-31", "grade": "C", "score": 50.0}], "600961.SH": [{"date": "2026-12-31", "grade": "C", "score": 50.0}], "603588.SH": [{"date": "2026-12-31", "grade": "C", "score": 50.0}], "688347.SH": [{"date": "2026-12-31", "grade": "C", "score": 50.0}], "002368.SZ": [{"date": "2026-12-31", "grade": "C", "score": 49.0}], "002565.SZ": [{"date": "2026-12-31", "grade": "C", "score": 49.0}], "603169.SH": [{"date": "2026-12-31", "grade": "C", "score": 49.0}], "002046.SZ": [{"date": "2026-12-31", "grade": "C", "score": 48.0}], "300136.SZ": [{"date": "2026-12-31", "grade": "C", "score": 48.0}], "300489.SZ": [{"date": "2026-12-31", "grade": "C", "score": 48.0}], "301018.SZ": [{"date": "2026-12-31", "grade": "C", "score": 48.0}], "002466.SZ": [{"date": "2026-12-31", "grade": "C", "score": 47.0}], "603103.SH": [{"date": "2026-12-31", "grade": "C", "score": 47.0}], "000021.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300602.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300607.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300672.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300803.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300814.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "301217.SZ": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "600186.SH": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "600577.SH": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "688213.SH": [{"date": "2026-12-31", "grade": "C", "score": 46.0}], "300274.SZ": [{"date": "2026-12-31", "grade": "C", "score": 45.0}], "688599.SH": [{"date": "2026-12-31", "grade": "C", "score": 45.0}], "002428.SZ": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "300209.SZ": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "301396.SZ": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "600127.SH": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "688507.SH": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "688536.SH": [{"date": "2026-12-31", "grade": "D", "score": 44.0}], "002583.SZ": [{"date": "2026-12-31", "grade": "D", "score": 43.0}], "002354.SZ": [{"date": "2026-12-31", "grade": "D", "score": 42.0}], "301316.SZ": [{"date": "2026-12-31", "grade": "D", "score": 40.0}], "301603.SZ": [{"date": "2026-12-31", "grade": "D", "score": 39.0}], "600392.SH": [{"date": "2026-12-31", "grade": "D", "score": 39.0}], "688820.SH": [{"date": "2026-12-31", "grade": "D", "score": 38.0}], "600498.SH": [{"date": "2026-12-31", "grade": "D", "score": 37.0}], "603690.SH": [{"date": "2026-12-31", "grade": "D", "score": 36.0}], "002273.SZ": [{"date": "2026-12-31", "grade": "D", "score": 34.0}], "000678.SZ": [{"date": "2026-12-31", "grade": "D", "score": 32.0}], "000807.SZ": [{"date": "2026-12-31", "grade": "D", "score": 32.0}], "002491.SZ": [{"date": "2026-12-31", "grade": "D", "score": 32.0}]}}</script>
 
 <div class="topbar">
   <div class="tab active" id="tab0" onclick="setScreen(0)">左侧观察 <b id="tabLeftCount">0</b></div>
@@ -169,6 +190,7 @@
           <div class="stat"><span>数据日期</span><b id="sAsOf" style="font-size:14px">-</b></div>
         </div>
       </header>
+      <div class="market-box" id="marketBox"></div>
       <div class="bar" id="chips"></div>
       <div class="list" id="list"></div>
       <div class="swipe-hint">← 往左滑查看「右侧观察」</div>
@@ -185,6 +207,7 @@
           <div class="stat"><span>评估阶段</span><b class="sm">初期/中期</b></div>
         </div>
       </header>
+      <div class="market-box r" id="marketBoxRight"></div>
       <div class="toolbar">
         <div class="toolbar-title">突破后自动转入名单</div>
         <button class="btn-ghost" onclick="refreshAll()">刷新</button>
@@ -249,6 +272,51 @@ function calcWatchDays(addedAt){
 }
 function pickNumber(text, re){ const m = String(text || '').match(re); if (!m) return null; const n = Number(m[1]); return isNaN(n) ? null : n; }
 function signalMap(item){ const m = {}; (item.signals || []).forEach(s => m[s.key] = s); return m; }
+/* ---------------- 大盘环境 + 消息面 ---------------- */
+function marketInfo(){ return (DATA.market && typeof DATA.market === 'object') ? DATA.market : null; }
+function newsFor(code){ const m = marketInfo(); return (m && m.stock_news && m.stock_news[code]) || null; }
+function marketGate(){
+  const m = marketInfo();
+  const lv = m ? m.level : 'strong';
+  if (lv === 'risk_off') return { blocked:true, minConfirms:99, minScore:0, note:'大盘弱势，暂停新增右侧转入' };
+  if (lv === 'weak') return { blocked:false, minConfirms:2, minScore:75, note:'大盘偏弱，需 ≥2 项确认且评分 ≥75' };
+  if (lv === 'neutral') return { blocked:false, minConfirms:2, minScore:0, note:'大盘中性，需 ≥2 项确认' };
+  return { blocked:false, minConfirms:1, minScore:0, note:'大盘强势，维持正常门槛' };
+}
+function newsHtml(code){
+  const n = newsFor(code);
+  if (!n || (!n.positive.length && !n.negative.length && !n.headline)) return '';
+  const tags = [];
+  if (n.positive.length) tags.push(`<span class="pos">利好：${n.positive.join('、')}</span>`);
+  if (n.negative.length) tags.push(`<span class="neg">利空：${n.negative.join('、')}</span>`);
+  if (!tags.length) tags.push('<span>近期无重大公告关键词</span>');
+  return `<div class="newsline">消息面 · ${tags.join(' ｜ ')}${n.headline ? `<br><span class="hd">最近公告：${n.headline}</span>` : ''}</div>`;
+}
+function renderMarket(){
+  const m = marketInfo();
+  if (!m) return;
+  const g = marketGate();
+  const sign = v => (v === null || v === undefined) ? '-' : ((v > 0 ? '+' : '') + v + '%');
+  const idx = (m.indices || []).slice(0, 3).map(x =>
+    `<span class="mmetric ${x.change_pct > 0 ? 'up' : (x.change_pct < 0 ? 'down' : '')}">${x.name} ${sign(x.change_pct)}</span>`).join('');
+  const breadth = m.up_ratio !== null && m.up_ratio !== undefined
+    ? `<span class="mmetric">上涨 ${m.up_count || '-'}/${m.total_count || '-'}（${m.up_ratio}%）</span>` : '';
+  const amount = m.amount_yi ? `<span class="mmetric">两市成交 ${m.amount_yi} 亿</span>` : '';
+  const sectors = (m.hot_sectors || []).slice(0, 5).map(s =>
+    `<span class="msector">${s.name} ${sign(s.change_pct)}</span>`).join('');
+  const html = `
+    <div class="mhead">
+      <div class="mtitle">当天大盘环境 ${m.date ? '· ' + m.date : ''}</div>
+      <div class="mlevel ${m.level || 'neutral'}">${m.level_text || '中性'} ${m.score !== undefined ? m.score + '分' : ''}</div>
+    </div>
+    <div class="mmetrics">${idx}${breadth}${amount}</div>
+    ${sectors ? `<div class="msectors">主线：${sectors}</div>` : ''}
+    <div class="mpolicy">右侧评估：${m.policy || g.note}（${g.note}）· 结合个股公告消息面，重大利空一票否决</div>`;
+  ['marketBox', 'marketBoxRight'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  });
+}
 
 /* ---------------- 7 天等级历史 ---------------- */
 function loadHist(){ return loadObj(HIST_KEY); }
@@ -366,13 +434,25 @@ function checkRightSide(item, rec){
   if (volRatio !== null && volRatio >= 0.85 && !isNaN(change) && change >= 1.5) confirms.push('温和放量上涨');
   if (!!cap.passed && inflowDays !== null && inflowDays >= 3) confirms.push('主力资金净流入');
   if (item.grade === 'A' || (Number(item.score) || 0) >= 75) confirms.push('A级/≥75分');
-  const evaluated = coreOk && confirms.length >= 1;
+  const news = newsFor(item.code);
+  const newsLevel = (news && news.level) || 'neutral';
+  if (newsLevel === 'positive' && news.positive && news.positive.length) {
+    confirms.push('消息面利好（' + news.positive[0] + '）');
+  }
+  const gate = marketGate();
+  const needConfirms = Math.max(1, gate.minConfirms + (newsLevel === 'negative' ? 1 : 0));
+  const scoreOk = gate.minScore <= 0 || (Number(item.score) || 0) >= gate.minScore;
+  const evaluated = coreOk && confirms.length >= needConfirms && scoreOk;
   const stage = checkLateStage(item, rec && rec.added_close);
   const fake = detectFakeBreakout(item);
-  const reasons = (breakoutOk && evaluated && !stage.late && !fake.fake)
+  const newsBlocked = newsLevel === 'major_negative';
+  const hit = breakoutOk && evaluated && !stage.late && !fake.fake && !newsBlocked && !gate.blocked;
+  const thresholdNote = gate.blocked ? gate.note
+    : (needConfirms > 1 || !scoreOk ? `环境/消息面门槛：≥${needConfirms} 项确认${gate.minScore ? '且评分 ≥' + gate.minScore : ''}` : '');
+  const reasons = hit
     ? ['突破确认', '均线多头排列', '重心上移'].concat(confirms) : [];
-  return { hit: breakoutOk && evaluated && !stage.late && !fake.fake,
-    breakout: breakoutOk, evaluated, lateStage: stage.late, fakeBreakout: fake.fake,
+  return { hit, breakout: breakoutOk, evaluated, lateStage: stage.late, fakeBreakout: fake.fake,
+    newsBlocked, marketBlocked: gate.blocked, newsLevel, thresholdNote,
     excludedReasons: stage.flags.map(x => x.label), fakeReasons: fake.reasons, reasons };
 }
 /* 转入后：逐日跟踪「待确认 → 有效突破 / 突破失败」，按数据日期推进 */
@@ -411,13 +491,14 @@ function verifyRightEntries(dataDate, byCode){
     entry.verify_days = (Number(entry.verify_days) || 0) + 1;
     entry.verify_history = (entry.verify_history || []).concat([{ date: dDate, close: close }]).slice(-7);
     const fake = detectFakeBreakout(latest);
-    if (entry.verify_state === 'pending' && entry.verify_days >= 2 && !!trend.passed &&
+    const needDays = marketGate().blocked ? 3 : 2;
+    if (entry.verify_state === 'pending' && entry.verify_days >= needDays && !!trend.passed &&
         (!trigger || close >= trigger * 0.97) && !fake.fake) {
       entry.verify_state = 'confirmed';
-      entry.confirm_note = '连续 2 个交易日站稳突破位，均线多头保持';
+      entry.confirm_note = `连续 ${needDays} 个交易日站稳突破位，均线多头保持`;
     } else if (entry.verify_state === 'pending') {
       entry.confirm_note = fake.fake ? ('当日疑似冲高回落：' + fake.reasons.join('；')) :
-        `待确认：已跟踪 ${entry.verify_days} 个交易日，需连续 2 日站稳突破位`;
+        `待确认：已跟踪 ${entry.verify_days} 个交易日，需连续 ${needDays} 日站稳突破位`;
     } else {
       entry.confirm_note = '有效突破：已站稳突破位；若跌破确认价 3% 或回到加入价将自动移出';
     }
@@ -439,7 +520,7 @@ function syncRightSide(force){
   rightList = loadRight();
   failHistory = loadArr(FAIL_KEY);
   evalInfo = { windowOpen: nowOpen, lastEvalText: lastText, lastEvalDataDate: st.last_eval_data_date || '',
-    skippedLate: [], skippedFake: [], failedNow: [] };
+    skippedLate: [], skippedFake: [], skippedMarket: [], skippedNews: [], failedNow: [] };
   if (!force) {
     if (!nowOpen) return;
     if (!dataDate) return;
@@ -465,7 +546,22 @@ function syncRightSide(force){
       evalInfo.skippedFake.push({ name: latest.name || rec.name, reasons: v.fakeReasons });
       kept.push(rec); return;
     }
-    if (!v.hit) { kept.push(rec); return; }
+    if (v.newsBlocked) {
+      const n = newsFor(rec.code) || {};
+      evalInfo.skippedNews.push({ name: latest.name || rec.name,
+        reasons: ['重大利空公告：' + (n.negative || []).join('、')] });
+      kept.push(rec); return;
+    }
+    if (v.marketBlocked) {
+      evalInfo.skippedMarket.push({ name: latest.name || rec.name, reasons: [v.thresholdNote] });
+      kept.push(rec); return;
+    }
+    if (!v.hit) {
+      if (v.thresholdNote && v.breakout && v.evaluated) {
+        evalInfo.skippedMarket.push({ name: latest.name || rec.name, reasons: [v.thresholdNote] });
+      }
+      kept.push(rec); return;
+    }
     const entry = {
       code: rec.code, name: latest.name || rec.name, sector: latest.sector || rec.sector,
       grade: latest.grade, score: latest.score, close: latest.close, change_pct: latest.change_pct,
@@ -473,7 +569,8 @@ function syncRightSide(force){
       breakout_base_close: rec.added_close, trigger_date: dDate, trigger_at: Date.now(),
       trigger_close: Number(latest.close) || null,
       verify_state: 'pending', verify_days: 0, verify_history: [],
-      confirm_note: '待确认：需连续 2 个交易日站稳突破位（今日转入）',
+      confirm_note: '待确认：需连续 ' + (marketGate().blocked ? 3 : 2) + ' 个交易日站稳突破位（今日转入）',
+      news_level: v.newsLevel, market_level: (marketInfo() || {}).level || '',
       reasons: v.reasons, signals: latest.signals || [], indicators: latest.indicators || {}
     };
     const idx = rightList.findIndex(x => x.code === rec.code);
@@ -646,6 +743,7 @@ function rightCardHtml(it){
       ${it.verify_days ? `<br>跟踪进度：第 ${it.verify_days} 个交易日 · 突破确认价 ${it.trigger_close || '-'}` : ''}
     </div>
     ${it.reasons && it.reasons.length ? `<div class="reasons"><div class="t">转入原因（${it.trigger_date || it.date}）</div><div class="c">${it.reasons.join(' / ')}</div></div>` : ''}
+    ${newsHtml(it.code)}
     ${late.late ? `<div class="latebox">⚠ 右侧末期风险：${late.flags.map(x => x.label).join('；')}。注意高位回落风险。</div>` : ''}
     ${historyHtml(it.code)}
     <div class="sig"><ul>${sigs}</ul></div>
@@ -669,7 +767,13 @@ function renderRight(){
   if (evalInfo.skippedLate && evalInfo.skippedLate.length) {
     html += `<div class="latebox">已跳过末期高位（不转入右侧观察）：${evalInfo.skippedLate.map(x => x.name + '（' + x.reasons[0] + '）').join('；')}</div>`;
   }
-  html += `<div class="rule-tip">筛选规则：① 先确认突破（较加入价或当日涨幅 ≥3%，且触及/突破阶段高点）；② 排除假突破（冲高回落、长上影滞涨、放量滞涨）；③ 突破后再评估（均线多头排列 + 重心上移 + 放量/资金/强度任一确认）并排除右侧末期；④ 转入后先标「待确认」，连续 2 个交易日站稳突破位且均线多头保持才转「有效突破」，若跌回加入价、较确认价回落 ≥3%、距 60 日高点回落 ≥6% 或均线走坏跌破 MA5 则判「突破失败」并自动移出。</div>`;
+  if (evalInfo.skippedNews && evalInfo.skippedNews.length) {
+    html += `<div class="latebox">消息面拦截（重大利空公告，不转入）：${evalInfo.skippedNews.map(x => x.name + '（' + x.reasons[0] + '）').join('；')}</div>`;
+  }
+  if (evalInfo.skippedMarket && evalInfo.skippedMarket.length) {
+    html += `<div class="latebox">大盘环境/门槛拦截：${evalInfo.skippedMarket.map(x => x.name + '（' + x.reasons[0] + '）').join('；')}</div>`;
+  }
+  html += `<div class="rule-tip">筛选规则：① 大盘环境过滤（强势正常转入；中性需≥2项确认；偏弱需≥2项确认且≥75分；弱势暂停转入）；② 消息面过滤（重大利空公告一票否决，利好可作确认项，一般利空提高确认门槛）；③ 先确认突破（较加入价或当日涨幅 ≥3%，且触及/突破阶段高点）；④ 排除假突破（冲高回落、长上影滞涨、放量滞涨）；⑤ 突破后再评估（均线多头排列 + 重心上移 + 放量/资金/强度/利好确认）并排除右侧末期；⑥ 转入后先标「待确认」，连续 2 个交易日站稳突破位（大盘弱势需 3 日）且均线多头保持才转「有效突破」，若跌回加入价、较确认价回落 ≥3%、距 60 日高点回落 ≥6% 或均线走坏跌破 MA5 则判「突破失败」并自动移出。</div>`;
   if (failHistory.length) {
     html += `<div class="meta" style="margin-top:14px">近期突破失败记录</div>`;
     html += failHistory.slice(0, 4).map(f =>
@@ -682,7 +786,7 @@ function renderRight(){
   }
   el.innerHTML = html;
 }
-function renderAll(){ renderSub(); renderStats(); renderChips(); renderList(); renderRight(); }
+function renderAll(){ renderSub(); renderMarket(); renderStats(); renderChips(); renderList(); renderRight(); }
 
 function toggle(code){
   const i = watch.findIndex(w => w.code === code);
@@ -837,6 +941,7 @@ async function autoRefreshWatch(){
     if (changed) saveWatch(watch);
     DATA.watch = (out.items || []).slice();
     DATA.generated_at = out.refreshed_at || DATA.generated_at;
+    if (out.market) DATA.market = out.market;
     if (out.items && out.items.length) DATA.as_of = out.items[0].date || DATA.as_of;
     syncRightSide(false);
     snapshotHistory();
