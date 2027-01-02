@@ -126,6 +126,11 @@ class Indicators:
     breakout_30: bool = False
     platform_days: int = 0
     up_days_streak: int = 0
+    # 右侧假突破识别：当日 K 线质量
+    upper_shadow_pct: float = 0.0
+    close_from_high_pct: float = 0.0
+    close_pos_in_bar: float = 100.0
+    high60: float = 0.0
 
 
 def compute_indicators(s: Dict[str, Any], as_of_idx: Optional[int] = None) -> Optional[Indicators]:
@@ -139,6 +144,7 @@ def compute_indicators(s: Dict[str, Any], as_of_idx: Optional[int] = None) -> Op
         return None
 
     closes = [float(b["close"]) for b in bars]
+    opens = [float(b.get("open", b["close"])) for b in bars]
     highs = [float(b["high"]) for b in bars]
     lows = [float(b["low"]) for b in bars]
     vols = [float(b.get("volume", b.get("vol", 0))) for b in bars]
@@ -171,6 +177,13 @@ def compute_indicators(s: Dict[str, Any], as_of_idx: Optional[int] = None) -> Op
     lookback = min(len(bars), 60)
     high60 = max(highs[-lookback:]) or closes[-1]
     distance_to_high60 = (high60 - closes[-1]) / high60 * 100
+
+    # 当日 K 线质量（用于识别冲高回落 / 假突破）
+    last_open, last_high, last_low, last_close = opens[-1], highs[-1], lows[-1], closes[-1]
+    upper_shadow_pct = max(0.0, last_high - max(last_open, last_close)) / max(last_close, 1e-9) * 100
+    close_from_high_pct = max(0.0, last_high - last_close) / max(last_high, 1e-9) * 100
+    bar_range = max(last_high - last_low, 1e-9)
+    close_pos_in_bar = (last_close - last_low) / bar_range * 100
 
     distance_to_ma5 = (closes[-1] - ma5) / ma5 * 100
 
@@ -209,6 +222,10 @@ def compute_indicators(s: Dict[str, Any], as_of_idx: Optional[int] = None) -> Op
         ma25_slope_10=ma25_slope_10, breakout_20=breakout_20,
         breakout_30=breakout_30, platform_days=platform_days,
         up_days_streak=up_days_streak,
+        upper_shadow_pct=upper_shadow_pct,
+        close_from_high_pct=close_from_high_pct,
+        close_pos_in_bar=close_pos_in_bar,
+        high60=high60,
     )
 
 
@@ -404,6 +421,10 @@ def evaluate_signal(s: Dict[str, Any], ind: Indicators, date_label: str = "") ->
             "ma25_slope_5": round(ind.ma25_slope_5, 3),
             "platform_days": ind.platform_days,
             "up_days_streak": ind.up_days_streak,
+            "upper_shadow_pct": round(ind.upper_shadow_pct, 2),
+            "close_from_high_pct": round(ind.close_from_high_pct, 2),
+            "close_pos_in_bar": round(ind.close_pos_in_bar, 1),
+            "high60": round(ind.high60, 2),
         },
         "capital_net_inflow_days": inflow_days,
         "sector_strength": sector_strength,
