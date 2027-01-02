@@ -1,9 +1,9 @@
 // 由 daily_scan.py 自动生成
 module.exports = {
-  "generated_at": "2027-01-02 20:27:14",
+  "generated_at": "2027-01-02 20:38:55",
   "as_of": "2026-12-31",
   "count": 4,
-  "stage": "scan",
+  "stage": "watch",
   "scan_date": "2027-01-02",
   "today_empty": false,
   "today": [
@@ -283,7 +283,7 @@ module.exports = {
       "date": "2026-12-31",
       "close": 14.98,
       "change_pct": 2.46,
-      "score": 71.0,
+      "score": 67.0,
       "grade": "B",
       "passed_count": 6,
       "signals": [
@@ -339,9 +339,9 @@ module.exports = {
           "key": "theme_strength",
           "name": "板块题材处于风口",
           "passed": true,
-          "score": 12.0,
+          "score": 8.0,
           "max_score": 15,
-          "detail": "板块强度=80；人气值=4935"
+          "detail": "板块强度=60；人气值=4935"
         }
       ],
       "indicators": {
@@ -361,17 +361,165 @@ module.exports = {
         "high60": 17.54
       },
       "capital_net_inflow_days": 2,
-      "sector_strength": 80,
+      "sector_strength": 60,
       "popularity": 4935,
       "type": "latest"
     }
   ],
+  "note": "今天已完成全市场筛选，本次只更新观察池",
+  "market": {
+    "date": "2026-12-31",
+    "generated_at": "2027-01-02 20:38:56",
+    "indices": [
+      {
+        "name": "上证指数",
+        "code": "000001",
+        "close": 3610.97,
+        "change_pct": 0.76,
+        "amount_yi": 6041.2
+      },
+      {
+        "name": "深证成指",
+        "code": "399001",
+        "close": 10497.77,
+        "change_pct": 1.68,
+        "amount_yi": 7052.6
+      },
+      {
+        "name": "创业板指",
+        "code": "399006",
+        "close": 2227.2,
+        "change_pct": 1.45,
+        "amount_yi": 3102.3
+      }
+    ],
+    "sh_change_pct": 0.76,
+    "cyb_change_pct": 1.45,
+    "amount_yi": 13093.8,
+    "up_count": 4431,
+    "total_count": 5220,
+    "up_ratio": 84.9,
+    "hot_sectors": [
+      {
+        "name": "网络安全",
+        "type": "概念",
+        "change_pct": 6.98,
+        "main_inflow_yi": 116.67,
+        "leader": "迪普科技"
+      },
+      {
+        "name": "计算机",
+        "type": "行业",
+        "change_pct": 6.16,
+        "main_inflow_yi": 128.77,
+        "leader": "迪普科技"
+      },
+      {
+        "name": "国产软件",
+        "type": "概念",
+        "change_pct": 5.96,
+        "main_inflow_yi": 83.74,
+        "leader": "迪普科技"
+      },
+      {
+        "name": "云计算",
+        "type": "概念",
+        "change_pct": 5.9,
+        "main_inflow_yi": 116.59,
+        "leader": "迪普科技"
+      },
+      {
+        "name": "量子通信",
+        "type": "概念",
+        "change_pct": 5.87,
+        "main_inflow_yi": 42.86,
+        "leader": "奇安信-U"
+      },
+      {
+        "name": "大数据",
+        "type": "概念",
+        "change_pct": 4.89,
+        "main_inflow_yi": 117.65,
+        "leader": "奇安信-U"
+      },
+      {
+        "name": "有色金属",
+        "type": "行业",
+        "change_pct": 4.26,
+        "main_inflow_yi": 51.38,
+        "leader": "洛阳钼业"
+      },
+      {
+        "name": "区块链",
+        "type": "概念",
+        "change_pct": 4.24,
+        "main_inflow_yi": 89.82,
+        "leader": "奇安信-U"
+      },
+      {
+        "name": "车联网(车路协同)",
+        "type": "概念",
+        "change_pct": 4.0,
+        "main_inflow_yi": 84.73,
+        "leader": "奇安信-U"
+      },
+      {
+        "name": "智慧城市",
+        "type": "概念",
+        "change_pct": 3.82,
+        "main_inflow_yi": 84.52,
+        "leader": "盛邦安全"
+      }
+    ],
+    "top_sector": "网络安全",
+    "stock_news": {
+      "300628.SZ": {
+        "level": "neutral",
+        "positive": [],
+        "negative": [],
+        "headline": "",
+        "checked": 0
+      },
+      "002624.SZ": {
+        "level": "neutral",
+        "positive": [],
+        "negative": [],
+        "headline": "2026-12-29 完美世界:关于认购投资基金份额的公告",
+        "checked": 11
+      },
+      "000969.SZ": {
+        "level": "positive",
+        "positive": [
+          "回购",
+          "增资"
+        ],
+        "negative": [],
+        "headline": "2026-12-22 安泰科技:安泰科技股份有限公司关于部分限制性股票回购注销完成的公告",
+        "checked": 11
+      },
+      "002555.SZ": {
+        "level": "positive",
+        "positive": [
+          "增资",
+          "回购"
+        ],
+        "negative": [],
+        "headline": "2026-12-16 三七互娱:关于全资子公司拟向安义金浦景杉创业投资合伙企业(有限合伙)投资的公告",
+        "checked": 4
+      }
+    },
+    "score": 89.9,
+    "level": "strong",
+    "level_text": "强势",
+    "policy": "正常转入",
+    "avg_change_pct": 1.1
+  },
   "grade_history": {
     "002555.SZ": [
       {
         "date": "2026-12-31",
         "grade": "B",
-        "score": 71.0
+        "score": 67.0
       }
     ],
     "000969.SZ": [
