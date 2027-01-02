@@ -584,6 +584,22 @@ def main() -> None:
     }
     if note:
         result["note"] = note
+    # 当日大盘环境 + 题材热度 + 个股消息面（供右侧 16:00 评估做环境过滤）
+    if not args.demo:
+        news_codes = [it.get("code") for it in (today_items + watch_items) if it.get("code")]
+        if items:
+            news_codes += [it.get("code") for it in items[:25] if it.get("code")]
+        if not news_codes:
+            news_codes = watch_codes
+        try:
+            from fetch_data import build_market_environment
+            menv = build_market_environment(news_codes=news_codes)
+            result["market"] = menv
+            print(f"[大盘] {menv['level_text']} {menv['score']}分 · {menv['policy']} "
+                  f"· 两市成交额 {menv.get('amount_yi')}亿 · 上涨占比 {menv.get('up_ratio')}% "
+                  f"· 热点 {menv.get('top_sector') or '-'}")
+        except Exception as e:
+            print(f"[大盘] 环境数据采集失败（不影响个股评分）：{e}")
     result["grade_history"] = update_grade_history(scored_for_history, as_of)
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
