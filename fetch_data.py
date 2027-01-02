@@ -34,6 +34,7 @@ import json
 import math
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -281,6 +282,279 @@ def build_stocks(codes: List[str], name_map: Dict[str, str], sector_map: Dict[st
             rec["sector_strength"] = 60.0
 
     return records
+
+
+# ---------------------------------------------------------------------------
+# ④ 大盘环境 + 消息面（指数 / 涨跌家数 / 成交额 / 热门板块 / 个股公告）
+# ---------------------------------------------------------------------------
+
+INDEX_CODES = [
+    ("sh000001", "上证指数"),
+    ("sz399001", "深证成指"),
+    ("sz399006", "创业板指"),
+]
+
+# 公告标题关键词：用于消息面打分（仅基于公开公告标题，不做语义猜测）
+NEWS_POSITIVE_KW = [
+    "业绩预增", "业绩大幅增长", "净利润增长", "中标", "重大合同", "订单",
+    "增持", "回购", "重组", "并购", "资产注入", "量产", "获批", "专利",
+    "战略合作", "增资", "项目投产", "业绩快报",
+]
+NEWS_MAJOR_NEG_KW = [
+    "立案", "退市", "终止上市", "重大违法", "股份被冻结", "破产",
+    "实控人被", "涉嫌", "业绩预减", "业绩亏损", "大幅亏损", "行政处罚",
+    "被实施退市风险警示", "无法按期披露",
+]
+NEWS_MINOR_NEG_KW = [
+    "减持", "问询函", "监管函", "关注函", "风险提示", "异常波动",
+    "质押", "诉讼", "仲裁", "担保", "违规", "处罚", "解禁",
+]
+
+
+def fetch_index_snapshot() -> Dict[str, Any]:
+    """腾讯指数快照：涨跌幅、两市成交额（亿元）、数据日期。"""
+    out: Dict[str, Any] = {"indices": [], "sh_change_pct": None,
+                           "cyb_change_pct": None, "amount_yi": None, "index_date": ""}
+    try:
+        url = "https://qt.gtimg.cn/q=" + ",".join(c for c, _ in INDEX_CODES)
+        r = requests.get(url, headers={"User-Agent": UA["User-Agent"]}, timeout=12)
+        r.raise_for_status()
+        lines = [ln.strip() for ln in r.text.splitlines() if ln.strip()]
+        parsed = {}
+        for ln in lines:
+            if "=" not in ln or '"' not in ln:
+                continue
+            key = ln.split("=", 1)[0].replace("v_", "").strip()
+            parts = ln.split('"', 1)[1].rstrip('";').split("~")
+            if len(parts) > 37:
+                parsed[key] = parts
+        for sec, nm in INDEX_CODES:
+            p = parsed.get(sec)
+            if not p:
+                continue
+            try:
+                chg = float(p[32] or 0)
+                amt_wan = float(p[37] or 0)  # 单位：万元
+                out["indices"].append({
+                    "name": nm, "code": sec[2:],
+                    "close": float(p[3] or 0),
+                    "change_pct": round(chg, 2),
+                    "amount_yi": round(amt_wan / 1e4, 1),
+                })
+                if sec == "sh000001":
+                    out["sh_change_pct"] = round(chg, 2)
+                    sh_amt = amt_wan / 1e4
+                elif sec == "sz399001":
+                    sz_amt = amt_wan / 1e4
+                elif sec == "sz399006":
+                    out["cyb_change_pct"] = round(chg, 2)
+                if len(p[30]) >= 8:
+                    out["index_date"] = f"{p[30][:4]}-{p[30][4:6]}-{p[30][6:8]}"
+            except (ValueError, IndexError):
+                continue
+        if "sh_amt" in locals() and "sz_amt" in locals():
+            out["amount_yi"] = round(sh_amt + sz_amt, 1)  # 沪深两市合计（创业板已含在深市）
+    except Exception:
+        pass
+    return out
+
+
+def fetch_sector_rank() -> Dict[str, Any]:
+    """腾讯行业/概念板块榜：热门主线 + 全市场涨跌家数（行业榜 zgb 汇总）。"""
+    out: Dict[str, Any] = {"hot_sectors": [], "up_count": None,
+                           "total_count": None, "up_ratio": None, "top_sector": ""}
+    url = "https://proxy.finance.qq.com/cgi/cgi-bin/rank/pt/getRank"
+    headers = {**UA, "Referer": "https://gu.qq.com/"}
+    all_sectors = []
+    up_sum = total_sum = 0
+    for board_type in ("hy", "gn"):
+        try:
+            r = requests.get(
+                url, params={"board_type": board_type, "sort_type": "price",
+                             "direct": "down", "offset": 0, "count": 100},
+                headers=headers, timeout=12)
+            r.raise_for_status()
+            rows = ((r.json().get("data") or {}).get("rank_list") or [])
+            for x in rows:
+                try:
+                    zdf = float(x.get("zdf") or 0)
+                    zljlr = float(x.get("zljlr") or 0)   # 主力净流入（万元）
+                except (TypeError, ValueError):
+                    continue
+                item = {
+                    "name": str(x.get("name") or ""),
+                    "type": "行业" if board_type == "hy" else "概念",
+                    "change_pct": round(zdf, 2),
+                    "main_inflow_yi": round(zljlr / 1e4, 2),
+                    "leader": (x.get("lzg") or {}).get("name", ""),
+                }
+                all_sectors.append(item)
+                if board_type == "hy" and x.get("zgb"):
+                    try:
+                        u, t = str(x["zgb"]).split("/", 1)
+                        up_sum += int(u)
+                        total_sum += int(t)
+                    except ValueError:
+                        pass
+        except Exception:
+            continue
+    if total_sum > 0:
+        out["up_count"] = up_sum
+        out["total_count"] = total_sum
+        out["up_ratio"] = round(up_sum / total_sum * 100, 1)
+    # 热点：涨幅 > 1% 且主力净流入 > 0，按涨幅排序
+    hot = [x for x in all_sectors
+           if x["change_pct"] >= 1.0 and x["main_inflow_yi"] > 0 and x["name"]]
+    hot.sort(key=lambda x: (-x["change_pct"], -x["main_inflow_yi"]))
+    out["hot_sectors"] = hot[:10]
+    if hot:
+        out["top_sector"] = hot[0]["name"]
+    return out
+
+
+def score_news_titles(titles: List[str], max_days: int = 45) -> Dict[str, Any]:
+    """按近 max_days 天公告标题做利好/利空关键词识别。"""
+    import datetime as _dt
+    cutoff = (_dt.datetime.now().date() - _dt.timedelta(days=max_days)).isoformat()
+    recent = []
+    for t in titles or []:
+        s = str(t or "")
+        if not s:
+            continue
+        # 公告标题常见格式 "2026-12-22 00:00:00 标题" 或 "名称:标题"
+        m = _dt.datetime.strptime(s[:10], "%Y-%m-%d").date().isoformat() if len(s) >= 10 and s[4:5] == "-" else ""
+        if m and m < cutoff:
+            continue
+        recent.append(s)
+    pos_hits = []
+    major_hits = []
+    minor_hits = []
+    for title in recent[:20]:
+        for kw in NEWS_POSITIVE_KW:
+            if kw in title and kw not in pos_hits:
+                pos_hits.append(kw)
+        for kw in NEWS_MAJOR_NEG_KW:
+            if kw in title and kw not in major_hits:
+                major_hits.append(kw)
+        for kw in NEWS_MINOR_NEG_KW:
+            if kw in title and kw not in minor_hits:
+                minor_hits.append(kw)
+    if major_hits:
+        level = "major_negative"
+    elif minor_hits and len(minor_hits) > len(pos_hits):
+        level = "negative"
+    elif pos_hits and not minor_hits:
+        level = "positive"
+    elif pos_hits and len(pos_hits) > len(minor_hits):
+        level = "positive"
+    elif minor_hits:
+        level = "negative"
+    else:
+        level = "neutral"
+    return {
+        "level": level,
+        "positive": pos_hits[:4],
+        "negative": (major_hits + minor_hits)[:4],
+        "headline": (recent[0][:80] if recent else ""),
+        "checked": len(recent),
+    }
+
+
+def fetch_stock_news(code: str) -> Dict[str, Any]:
+    """东财个股公告（近 12 条）→ 消息面标签。网络失败时返回 neutral。"""
+    empty = {"level": "neutral", "positive": [], "negative": [], "headline": "", "checked": 0}
+    try:
+        digits = "".join(ch for ch in str(code).upper() if ch.isdigit())
+        if not digits:
+            return empty
+        r = requests.get(
+            "https://np-anotice-stock.eastmoney.com/api/security/ann",
+            params={"sr": -1, "page_size": 12, "page_index": 1,
+                    "ann_type": "A", "client_source": "web", "stock_list": digits},
+            headers={"User-Agent": UA["User-Agent"]}, timeout=10)
+        r.raise_for_status()
+        rows = ((r.json().get("data") or {}).get("list") or [])
+        titles = [
+            str((x.get("notice_date") or "")[:10] + " " + str(x.get("title") or "")).strip()
+            for x in rows
+        ]
+        return score_news_titles(titles)
+    except Exception:
+        return empty
+
+
+def judge_market_level(sh_chg: Optional[float], cyb_chg: Optional[float],
+                       up_ratio: Optional[float], amount_yi: Optional[float]) -> Dict[str, Any]:
+    """把大盘指标映射成 0~100 环境分、档位与右侧转入门槛策略。"""
+    vals = [v for v in (sh_chg, cyb_chg) if v is not None]
+    avg_chg = sum(vals) / len(vals) if vals else 0.0
+    idx_score = max(0.0, min(40.0, 20.0 + avg_chg * 20.0))
+    breadth_score = max(0.0, min(35.0, (up_ratio if up_ratio is not None else 50.0) / 100.0 * 35.0))
+    amt_score = 0.0 if amount_yi is None else max(0.0, min(25.0, (amount_yi - 5000.0) / 10000.0 * 25.0))
+    score = round(idx_score + breadth_score + amt_score, 1)
+
+    # 硬规则：明显普跌 / 大幅缩量优先降级
+    if ((sh_chg is not None and sh_chg <= -1.5)
+            or (cyb_chg is not None and cyb_chg <= -2.5)
+            or (up_ratio is not None and up_ratio < 25.0)):
+        level, level_text, policy = "risk_off", "弱势", "暂停右侧转入"
+    elif score >= 70:
+        level, level_text, policy = "strong", "强势", "正常转入"
+    elif score >= 45:
+        level, level_text, policy = "neutral", "中性", "提高到2项确认"
+    else:
+        level, level_text, policy = "weak", "偏弱", "提高到2项确认且≥75分"
+
+    return {
+        "score": score,
+        "level": level,
+        "level_text": level_text,
+        "policy": policy,
+        "avg_change_pct": round(avg_chg, 2),
+    }
+
+
+def build_market_environment(market_rows: Optional[List[Dict[str, Any]]] = None,
+                             news_codes: Optional[List[str]] = None,
+                             news_workers: int = 8) -> Dict[str, Any]:
+    """汇总当日大盘环境 + 题材热度 + 个股消息面，写入 result.json['market']。"""
+    idx = fetch_index_snapshot()
+    sec = fetch_sector_rank()
+    up_ratio = sec.get("up_ratio")
+    if up_ratio is None and market_rows:
+        up = sum(1 for x in market_rows if x.get("change_pct", 0) > 0)
+        dn = sum(1 for x in market_rows if x.get("change_pct", 0) < 0)
+        up_ratio = round(up / max(up + dn, 1) * 100, 1)
+        sec["up_count"] = up
+        sec["total_count"] = up + dn
+        sec["up_ratio"] = up_ratio
+    verdict = judge_market_level(idx.get("sh_change_pct"), idx.get("cyb_change_pct"),
+                                 up_ratio, idx.get("amount_yi"))
+    news: Dict[str, Any] = {}
+    codes = list(dict.fromkeys(news_codes or []))[:40]
+    if codes:
+        with ThreadPoolExecutor(max_workers=news_workers) as ex:
+            futs = {ex.submit(fetch_stock_news, c): c for c in codes}
+            for fut in as_completed(futs):
+                try:
+                    news[futs[fut]] = fut.result()
+                except Exception:
+                    pass
+    return {
+        "date": idx.get("index_date") or "",
+        "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "indices": idx.get("indices") or [],
+        "sh_change_pct": idx.get("sh_change_pct"),
+        "cyb_change_pct": idx.get("cyb_change_pct"),
+        "amount_yi": idx.get("amount_yi"),
+        "up_count": sec.get("up_count"),
+        "total_count": sec.get("total_count"),
+        "up_ratio": up_ratio,
+        "hot_sectors": sec.get("hot_sectors") or [],
+        "top_sector": sec.get("top_sector", ""),
+        "stock_news": news,
+        **verdict,
+    }
 
 
 # ---------------------------------------------------------------------------
