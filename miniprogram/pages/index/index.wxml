@@ -1,0 +1,245 @@
+<view class="screen-shell">
+
+  <!-- 顶部双屏切换：点标签或左右滑动切换 -->
+  <view class="screen-tabs">
+    <view class="screen-tab {{screen === 0 ? 'screen-tab-active' : ''}}" data-screen="0" bindtap="onScreenTap">
+      左侧观察{{watchCount ? ' (' + watchCount + ')' : ''}}
+    </view>
+    <view class="screen-tab {{screen === 1 ? 'screen-tab-active' : ''}}" data-screen="1" bindtap="onScreenTap">
+      右侧观察{{rightCount ? ' (' + rightCount + ')' : ''}}
+    </view>
+  </view>
+
+  <swiper class="screen-swiper" current="{{screen}}" bindchange="onSwiperChange" duration="220">
+    <!-- ========== 第一屏：左侧观察（拉升前信号雷达） ========== -->
+    <swiper-item>
+      <scroll-view scroll-y class="screen-scroll" refresher-enabled="true" refresher-triggered="{{refreshing}}" bindrefresherrefresh="onScrollRefresh">
+        <view class="hero">
+          <view class="hero-title">左侧观察 · 拉升前信号雷达</view>
+          <view class="hero-sub">识别缩量整理 / 均线走平 / 资金净流入 / 题材风口等拉升前左侧信号</view>
+
+          <view class="hero-stats">
+            <view class="stat-card">
+              <view class="stat-label">信号总数</view>
+              <view class="stat-value">{{counts.total}}</view>
+            </view>
+            <view class="stat-card">
+              <view class="stat-label">A级机会</view>
+              <view class="stat-value">{{counts.aGrade}}</view>
+            </view>
+            <view class="stat-card">
+              <view class="stat-label">拉升前3~4天</view>
+              <view class="stat-value">{{counts.preBreakout}}</view>
+            </view>
+          </view>
+        </view>
+
+        <view wx:if="{{marketSummary}}" class="market-box">
+          <view class="market-head">
+            <view class="market-title">当天大盘环境{{marketSummary.date ? ' · ' + marketSummary.date : ''}}</view>
+            <view class="market-level level-{{marketSummary.level}}">{{marketSummary.level_text}} {{marketSummary.score}}分</view>
+          </view>
+          <view class="market-metrics">{{marketSummary.metrics}}</view>
+          <view wx:if="{{marketSummary.sectors}}" class="market-sectors">主线：{{marketSummary.sectors}}</view>
+          <view class="market-policy">右侧评估：{{marketSummary.policy}}（{{marketSummary.gate_note}}）· 重大利空公告一票否决</view>
+        </view>
+
+        <view class="toolbar">
+          <view
+            wx:for="{{filters}}"
+            wx:key="key"
+            class="filter {{activeFilter === item.key ? 'filter-active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onFilterTap"
+          >
+            {{item.label}}{{item.key === 'watch' && watchCount ? ' (' + watchCount + ')' : ''}}
+          </view>
+          <view class="refresh-btn" bindtap="onRefreshTap">刷新</view>
+        </view>
+
+        <view wx:if="{{loading}}" class="empty">正在加载信号…</view>
+
+        <view wx:else class="list">
+          <view wx:if="{{asOf || generatedAt}}" class="hero-sub" style="color:#94a3b8;margin:0 0 20rpx 8rpx;font-size:22rpx;">
+            数据截至 {{asOf || '-'}} · 生成于 {{generatedAt}}
+          </view>
+
+          <view wx:if="{{activeFilter === 'watch'}}" class="eval-schedule">{{evalSchedule}}</view>
+          <view wx:if="{{evalTip && activeFilter === 'watch'}}" class="eval-tip">{{evalTip}}</view>
+
+          <view wx:if="{{displayItems.length === 0}}" class="empty">暂无符合条件的股票信号</view>
+
+          <view wx:for="{{displayItems}}" wx:key="code" class="stock-card">
+            <view class="card-head">
+              <view class="name-row">
+                <view class="stock-name">{{item.name}}</view>
+                <view class="stock-code">{{item.code}}</view>
+              </view>
+              <view class="grade grade-{{item.grade}}">{{item.grade}}</view>
+            </view>
+
+            <view class="meta-row">
+              <view class="pill {{item.type === 'pre_breakout' ? 'pill-red' : 'pill-blue'}}">{{item.tag}}</view>
+              <view class="pill">{{item.sector || '未分类'}}</view>
+              <view class="pill">{{item.date}}</view>
+              <view class="pill">收盘 {{item.close}}</view>
+              <view class="pill">{{item.change_pct >= 0 ? '+' : ''}}{{item.change_pct}}%</view>
+              <view class="pill pill-days" wx:if="{{item.watched && item.watchDays}}">已加入左侧观察 {{item.watchDays}} 天</view>
+            </view>
+
+            <view style="display:flex;align-items:center;gap:16rpx;margin-top:20rpx;">
+              <view style="flex:1;">
+                <view class="score-bar">
+                  <view class="score-fill" style="width: {{item.barWidth}}%;"></view>
+                </view>
+              </view>
+              <view style="font-size:28rpx;font-weight:700;">{{item.score}} 分</view>
+              <view
+                class="pill {{item.inRight ? 'pill-amber' : (item.watched ? 'pill-red' : 'pill-blue')}}"
+                data-code="{{item.code}}"
+                bindtap="onWatchTap"
+              >
+                {{item.inRight ? '已在右侧观察' : (item.watched ? '已观察' : '+ 加入观察')}}
+              </view>
+            </view>
+
+            <view class="signals" wx:if="{{item.signals && item.signals.length}}">
+              <view class="signal-row" wx:for="{{item.signals}}" wx:for-item="sig" wx:key="key">
+                <view class="signal-name">
+                  <text class="{{sig.passed ? 'dot-pass' : 'dot-fail'}}">{{sig.passed ? '●' : '○'}}</text>
+                  {{sig.name}}
+                </view>
+                <view class="signal-detail">{{sig.detail}}</view>
+              </view>
+            </view>
+          </view>
+
+          <view class="swipe-hint">← 往左滑查看「右侧观察」</view>
+        </view>
+      </scroll-view>
+    </swiper-item>
+
+    <!-- ========== 第二屏：右侧观察（独立界面，左滑出现） ========== -->
+    <swiper-item>
+      <scroll-view scroll-y class="screen-scroll" refresher-enabled="true" refresher-triggered="{{refreshing}}" bindrefresherrefresh="onScrollRefresh">
+        <view class="hero hero-right">
+          <view class="hero-title">右侧观察 · 突破后趋势跟踪</view>
+          <view class="hero-sub">仅从左侧观察中自动筛选：先突破，再评估，且排除已拉到高位的末期股票</view>
+
+          <view class="hero-stats">
+            <view class="stat-card">
+              <view class="stat-label">右侧池</view>
+              <view class="stat-value">{{rightCount}}</view>
+            </view>
+            <view class="stat-card">
+              <view class="stat-label">评估时间</view>
+              <view class="stat-value stat-value-sm">16:00</view>
+            </view>
+            <view class="stat-card">
+              <view class="stat-label">评估阶段</view>
+              <view class="stat-value stat-value-sm">初期/中期</view>
+            </view>
+          </view>
+        </view>
+
+        <view wx:if="{{marketSummary}}" class="market-box market-box-right">
+          <view class="market-head">
+            <view class="market-title">当天大盘环境{{marketSummary.date ? ' · ' + marketSummary.date : ''}}</view>
+            <view class="market-level level-{{marketSummary.level}}">{{marketSummary.level_text}} {{marketSummary.score}}分</view>
+          </view>
+          <view class="market-metrics">{{marketSummary.metrics}}</view>
+          <view wx:if="{{marketSummary.sectors}}" class="market-sectors">主线：{{marketSummary.sectors}}</view>
+          <view class="market-policy">右侧评估：{{marketSummary.policy}}（{{marketSummary.gate_note}}）· 重大利空公告一票否决</view>
+        </view>
+
+        <view class="toolbar">
+          <view class="right-toolbar-title">突破后自动转入名单</view>
+          <view class="refresh-btn" bindtap="onRefreshTap">刷新</view>
+        </view>
+
+        <view wx:if="{{loading}}" class="empty">正在加载信号…</view>
+
+        <view wx:else class="list">
+          <view wx:if="{{asOf || generatedAt}}" class="hero-sub" style="color:#94a3b8;margin:0 0 20rpx 8rpx;font-size:22rpx;">
+            数据截至 {{asOf || '-'}} · 生成于 {{generatedAt}}
+          </view>
+
+          <view class="eval-schedule">{{evalSchedule}}</view>
+          <view wx:if="{{evalTip}}" class="eval-tip">{{evalTip}}</view>
+
+          <view wx:if="{{rightVerifySummary}}" class="eval-schedule">{{rightVerifySummary}}</view>
+          <view wx:if="{{fakeTip}}" class="late-tip">{{fakeTip}}</view>
+          <view wx:if="{{lateTip}}" class="late-tip">{{lateTip}}</view>
+          <view wx:if="{{newsTip}}" class="late-tip">{{newsTip}}</view>
+          <view wx:if="{{marketTip}}" class="late-tip">{{marketTip}}</view>
+          <view wx:if="{{failTip}}" class="late-tip">{{failTip}}</view>
+
+          <view class="rule-tip">
+            筛选规则：① 大盘环境过滤（强势正常转入；中性需≥2项确认；偏弱需≥2项确认且≥75分；弱势暂停转入）；② 消息面过滤（重大利空公告一票否决，利好可作确认项，一般利空提高确认门槛）；③ 先确认突破（较加入价或当日涨幅 ≥3%，且触及/突破阶段高点）；④ 排除假突破（冲高回落、长上影滞涨、放量滞涨）；⑤ 突破后再评估（均线多头排列 + 重心上移 + 放量/资金/强度/利好确认）并排除右侧末期；⑥ 转入后先标「待确认」，连续 2 个交易日站稳突破位（大盘弱势需 3 日）且均线多头保持才转「有效突破」，若跌回加入价、较确认价回落 ≥3%、距 60 日高点回落 ≥6% 或均线走坏跌破 MA5 则判「突破失败」并自动移出。
+          </view>
+
+          <view wx:if="{{rightItems.length === 0}}" class="empty">
+            暂无右侧观察股票，等待左侧观察股票突破并通过 16:00 评估后自动转入
+          </view>
+
+          <view wx:for="{{rightItems}}" wx:key="code" class="stock-card stock-card-right">
+            <view class="card-head">
+              <view class="name-row">
+                <view class="stock-name">{{item.name}}</view>
+                <view class="stock-code">{{item.code}}</view>
+              </view>
+              <view class="grade grade-{{item.grade}}">{{item.grade}}</view>
+            </view>
+
+            <view class="meta-row">
+              <view class="pill {{item.verifyOk ? 'pill-confirmed' : 'pill-pending'}}">{{item.verifyTag}}</view>
+              <view class="pill pill-amber">{{item.tag}}</view>
+              <view class="pill">{{item.sector || '未分类'}}</view>
+              <view class="pill">{{item.date}}</view>
+              <view class="pill">收盘 {{item.close}}</view>
+              <view class="pill">{{item.change_pct >= 0 ? '+' : ''}}{{item.change_pct}}%</view>
+              <view class="pill pill-amber" wx:if="{{item.left_days}}">左侧观察 {{item.left_days}} 天后转入</view>
+              <view class="pill pill-days" wx:if="{{item.rightDays}}">已右侧观察 {{item.rightDays}} 天</view>
+              <view class="pill pill-warn" wx:if="{{item.lateText}}">{{item.lateText}}</view>
+            </view>
+
+            <view style="display:flex;align-items:center;gap:16rpx;margin-top:20rpx;">
+              <view style="flex:1;">
+                <view class="score-bar">
+                  <view class="score-fill" style="width: {{item.barWidth}}%;"></view>
+                </view>
+              </view>
+              <view style="font-size:28rpx;font-weight:700;">{{item.score}} 分</view>
+              <view class="pill pill-red" data-code="{{item.code}}" bindtap="onRightRemoveTap">移出右侧观察</view>
+            </view>
+
+            <view class="verify-box {{item.verifyOk ? 'verify-ok' : ''}}">{{item.verifyText}}</view>
+
+            <view class="reasons" wx:if="{{item.reasonText}}">
+              <view class="reasons-title">转入原因（{{item.trigger_date}}）</view>
+              <view class="reasons-text">{{item.reasonText}}</view>
+            </view>
+
+            <view class="news-box" wx:if="{{item.newsText}}">消息面 · {{item.newsText}}</view>
+
+            <view class="signals" wx:if="{{item.signals && item.signals.length}}">
+              <view class="signal-row" wx:for="{{item.signals}}" wx:for-item="sig" wx:key="key">
+                <view class="signal-name">
+                  <text class="{{sig.passed ? 'dot-pass' : 'dot-fail'}}">{{sig.passed ? '●' : '○'}}</text>
+                  {{sig.name}}
+                </view>
+                <view class="signal-detail">{{sig.detail}}</view>
+              </view>
+            </view>
+          </view>
+
+          <view wx:if="{{failHistory.length}}" class="eval-schedule" style="margin-top:24rpx;">近期突破失败记录</view>
+          <view wx:for="{{failHistory}}" wx:key="fail_date" wx:for-item="f" wx:for-index="fi"
+                wx:if="{{fi < 4}}" class="late-tip">{{f.name}}（{{f.code}}）· {{f.fail_date}} 失败：{{f.reasons[0]}}</view>
+
+          <view class="swipe-hint">往右滑返回「左侧观察」 →</view>
+        </view>
+      </scroll-view>
+    </swiper-item>
+  </swiper>
+</view>
